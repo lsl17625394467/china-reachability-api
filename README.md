@@ -1,3 +1,5 @@
+**Read the write-up (with measured table):** [What actually loads from mainland China](https://dev.to/lsl17625394467/what-actually-loads-from-mainland-china-a-measured-reachability-index-for-ai-agent-infrastructure-49ea)
+
 # China Reachability Audit API (x402, USDC on Base)
 > Live China Reachability Index (24 sites, measured hourly): [INDEX.md](./INDEX.md)
 
