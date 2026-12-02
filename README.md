@@ -13,6 +13,21 @@ Landing page: <https://lsl17625394467.github.io/china-reachability-api/>
 
 Live digest: <https://lsl17625394467.github.io/china-reachability-api/reachability.html>
 
+## Use it in CI (GitHub Action)
+
+```yaml
+- name: Check reachability from mainland China
+  id: cn
+  uses: lsl17625394467/china-reachability-api@v1
+  with:
+    url: https://your-api.example/health
+    fail-on-blocked: "true"
+
+- run: echo "verdict=${{ steps.cn.outputs.verdict }} total=${{ steps.cn.outputs.total_ms }}ms"
+```
+
+The action writes the per-stage timings into the job summary and exposes `verdict`, `total_ms` and `report_id` outputs.
+
 ## Use it as an MCP server
 
 ```json
