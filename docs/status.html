@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI API reachability from mainland China - live status</title>
+<meta name="description" content="Hourly measured DNS/TCP/TLS/TTFB timings for AI and agent endpoints from a residential mainland-China IP. Updated 2026-12-02T18:53:59.485Z.">
+<link rel="canonical" href="https://lsl17625394467.github.io/china-reachability-api/status.html">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:40px auto;padding:0 16px;color:#111;line-height:1.5}
+h1{font-size:1.7rem;margin-bottom:.2rem} .sub{color:#555;margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border-bottom:1px solid #e5e5e5;padding:.45rem .5rem;text-align:left}
+th{background:#fafafa;font-weight:600}
+code{font-size:.88em}
+.b{padding:.12rem .45rem;border-radius:999px;font-size:.78rem;font-weight:600}
+.b-green{background:#dcfce7;color:#166534}.b-amber{background:#fef3c7;color:#92400e}.b-red{background:#fee2e2;color:#991b1b}
+.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin:18px 0}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:.85rem}
+a{color:#1d4ed8}
+</style></head><body>
+<h1>AI API reachability from mainland China</h1>
+<p class="sub">Measured <strong>20/24</strong> endpoints usable &middot; last run <time datetime="2026-12-02T18:53:59.485Z">2026-12-02 18:53 UTC</time> &middot; residential CN IP, no VPN</p>
+
+<div class="box">
+Every row is three sequential <code>curl</code> requests (DNS &rarr; TCP &rarr; TLS &rarr; TTFB &rarr; total), median of three.
+A <em>blocked</em> row means no HTTP status was returned at all - usually an SNI-level TLS reset, not DNS.
+"Slow" is not "blocked": a 3s TTFB is a working endpoint with a bad experience.
+</div>
+
+<table>
+<thead><tr><th>Endpoint</th><th>Verdict</th><th>HTTP</th><th>DNS ms</th><th>TCP ms</th><th>TLS ms</th><th>TTFB ms</th><th>Total ms</th></tr></thead>
+<tbody>
+<tr><td><code>openrouter.ai</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>15</td><td>208</td><td>411</td><td>660</td><td>1377</td></tr>
+<tr><td><code>gofrantic.com</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>53</td><td>206</td><td>399</td><td>799</td><td>1057</td></tr>
+<tr><td><code>thecolony.ai</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>251</td><td>422</td><td>666</td><td>961</td><td>1521</td></tr>
+<tr><td><code>make.fun</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>20</td><td>204</td><td>396</td><td>725</td><td>910</td></tr>
+<tr><td><code>github.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>11</td><td>96</td><td>187</td><td>276</td><td>692</td></tr>
+<tr><td><code>api.github.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>18</td><td>101</td><td>190</td><td>275</td><td>275</td></tr>
+<tr><td><code>npmjs.com</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>20</td><td>235</td><td>457</td><td>678</td><td>678</td></tr>
+<tr><td><code>huggingface.co</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>13</td><td>0</td><td>0</td><td>12005</td><td>12005</td></tr>
+<tr><td><code>x402.org</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>241</td><td>281</td><td>459</td><td>679</td><td>863</td></tr>
+<tr><td><code>agentic.market</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>402</td><td>332</td><td>407</td><td>1226</td><td>1456</td></tr>
+<tr><td><code>api.cdp.coinbase.com</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>24</td><td>0</td><td>0</td><td>12014</td><td>12014</td></tr>
+<tr><td><code>basescan.org</code></td><td><span class="b b-green">fast</span></td><td>403</td><td>80</td><td>201</td><td>392</td><td>587</td><td>589</td></tr>
+<tr><td><code>mainnet.base.org</code></td><td><span class="b b-green">fast</span></td><td>405</td><td>17</td><td>94</td><td>166</td><td>233</td><td>233</td></tr>
+<tr><td><code>solana.com</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>25</td><td>0</td><td>0</td><td>12003</td><td>12003</td></tr>
+<tr><td><code>stripe.com</code></td><td><span class="b b-green">fast</span></td><td>307</td><td>18</td><td>82</td><td>151</td><td>426</td><td>426</td></tr>
+<tr><td><code>anthropic.com</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>11</td><td>227</td><td>453</td><td>673</td><td>673</td></tr>
+<tr><td><code>openai.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>20</td><td>85</td><td>159</td><td>273</td><td>486</td></tr>
+<tr><td><code>api.openai.com</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>14</td><td>0</td><td>0</td><td>12009</td><td>12009</td></tr>
+<tr><td><code>together.ai</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>79</td><td>219</td><td>370</td><td>654</td><td>654</td></tr>
+<tr><td><code>groq.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>24</td><td>88</td><td>162</td><td>416</td><td>479</td></tr>
+<tr><td><code>ollama.com</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>17</td><td>243</td><td>500</td><td>844</td><td>910</td></tr>
+<tr><td><code>cloudflare.com</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>10</td><td>222</td><td>444</td><td>672</td><td>672</td></tr>
+<tr><td><code>vercel.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>20</td><td>83</td><td>155</td><td>263</td><td>517</td></tr>
+<tr><td><code>linear.app</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>94</td><td>94</td><td>170</td><td>635</td><td>969</td></tr>
+</tbody></table>
+
+<h2>Query it from your own agent</h2>
+<pre>GET https://china-reach-audit.2390098382-380.workers.dev/audit?url=https://your-service.com</pre>
+<p>Free tier: status code + edge IP. Paid tier (<code>/audit-plus-v2</code>, x402 on Base, $0.50): full timing breakdown for up to five URLs, no account, no API key. MCP endpoint: <code>/mcp</code>.</p>
+<p>Raw data: <a href="https://github.com/lsl17625394467/china-reachability-api/blob/main/INDEX.md">INDEX.md</a> &middot; method &amp; source: <a href="https://github.com/lsl17625394467/china-reachability-api">lsl17625394467/china-reachability-api</a> &middot; write-ups: <a href="https://dev.to/lsl17625394467/what-actually-loads-from-mainland-china-a-measured-reachability-index-for-ai-agent-infrastructure-49ea">dev.to #1</a>, <a href="https://dev.to/lsl17625394467/is-openrouter-or-any-ai-api-reachable-from-mainland-china-measured-endpoint-by-endpoint-2i6k">dev.to #2</a></p>
+</body></html>
