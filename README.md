@@ -14,7 +14,7 @@ Listed in the x402 directory: <https://www.x402scan.com/server/https%3A%2F%2Fchi
 
 | Method | Path | Price |
 |---|---|---|
-| GET | `/audit?url=<https url>` | free, 30/hour/IP |
+| GET | `/audit?url=<https url>` | free: HTTP status only, 30/hour/IP |
 | GET | `/audit-plus?url=<u1>&url2=<u2>&url3=<u3>` | $0.50 USDC on Base (x402 v1) |
 | GET | `/audit-plus-v2?url=<u1>&url2=<u2>&url3=<u3>` | $0.50 USDC on Base (x402 v2) |
 | GET | `/.well-known/x402` | discovery document |
@@ -42,6 +42,8 @@ curl "https://china-reach-audit.2390098382-380.workers.dev/audit?url=https://exa
 ```
 
 ## Hourly reachability digest
+
+Free tier returns the HTTP status only; the paid endpoints return DNS/TCP/TLS/TTFB/total timings for up to 3 URLs.
 
 A report is regenerated hourly from the same China IP for ~24 agent-infrastructure sites (OpenRouter, GitHub, npm, Base RPC, x402 providers, ...): see `/reachability.json` on the same host.
 
