@@ -1,0 +1,8 @@
+startCommand:
+  type: http
+  url: https://china-reach-audit.2390098382-380.workers.dev/mcp
+  configSchema:
+    type: object
+    properties: {}
+build:
+  dockerBuildPath: null
