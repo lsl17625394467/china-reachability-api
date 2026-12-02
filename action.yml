@@ -1,0 +1,59 @@
+name: "China reachability check"
+description: "Measure a URL from a real mainland-China residential IP (DNS/TCP/TLS/TTFB) and fail the build if it is unreachable."
+author: "lsl17625394467"
+branding:
+  icon: "globe"
+  color: "blue"
+inputs:
+  url:
+    description: "URL to measure from mainland China"
+    required: true
+  fail-on-blocked:
+    description: "Fail the step when the verdict is blocked_or_unreachable or very_slow"
+    required: false
+    default: "false"
+  endpoint:
+    description: "Override the measurement API base URL"
+    required: false
+    default: "https://china-reach-audit.2390098382-380.workers.dev"
+outputs:
+  verdict:
+    description: "usable | slow | very_slow | blocked_or_unreachable"
+    value: ${{ steps.check.outputs.verdict }}
+  total_ms:
+    description: "Total request time in milliseconds"
+    value: ${{ steps.check.outputs.total_ms }}
+  report_id:
+    description: "Stable report id, citable at {endpoint}/report/{report_id}"
+    value: ${{ steps.check.outputs.report_id }}
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      run: |
+        set -euo pipefail
+        URL="${{ inputs.url }}"
+        ENDPOINT="${{ inputs.endpoint }}"
+        OUT=$(curl -sS --max-time 60 "$ENDPOINT/audit?url=$(printf '%s' "$URL" | jq -sRr @uri)")
+        echo "$OUT"
+        VERDICT=$(printf '%s' "$OUT" | jq -r '.verdict // "unknown"')
+        TOTAL=$(printf '%s' "$OUT" | jq -r '.ms.total // ""')
+        RID=$(printf '%s' "$OUT" | jq -r '.report_id // ""')
+        echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"
+        echo "total_ms=$TOTAL" >> "$GITHUB_OUTPUT"
+        echo "report_id=$RID" >> "$GITHUB_OUTPUT"
+        {
+          echo "### China reachability: $VERDICT"
+          echo ""
+          echo "| stage | ms |"
+          echo "| --- | --- |"
+          printf '%s' "$OUT" | jq -r '.ms | to_entries[] | "| \(.key) | \(.value) |"'
+          echo ""
+          echo "Measured from a residential mainland-China connection. Report: $ENDPOINT/report/$RID"
+        } >> "$GITHUB_STEP_SUMMARY"
+        if [ "${{ inputs.fail-on-blocked }}" = "true" ]; then
+          case "$VERDICT" in
+            blocked_or_unreachable|very_slow) echo "::error::China reachability verdict: $VERDICT"; exit 1 ;;
+          esac
+        fi
