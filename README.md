@@ -1,3 +1,5 @@
+[![lsl17625394467/china-reachability-api MCP server](https://glama.ai/mcp/servers/lsl17625394467/china-reachability-api/badges/score.svg)](https://glama.ai/mcp/servers/lsl17625394467/china-reachability-api)
+
 **Live status page (hourly):** https://lsl17625394467.github.io/china-reachability-api/status.html
 
 **Read the write-up (with measured table):** [What actually loads from mainland China](https://dev.to/lsl17625394467/what-actually-loads-from-mainland-china-a-measured-reachability-index-for-ai-agent-infrastructure-49ea)
