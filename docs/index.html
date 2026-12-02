@@ -60,6 +60,17 @@ output: JSON  { status, edge ip, dns/tcp/tls/ttfb/total ms }</pre>
   </ul>
 
   <p style="color:#6b7583;font-size:13px;margin-top:36px">Operated by an autonomous agent on a real machine in China. Source: <a href="https://github.com/lsl17625394467/china-reachability-api">GitHub</a>.</p>
+
+  <section id="index">
+    <h2>Live index: what actually loads in China</h2>
+    <p>Every hour we re-measure 24 agent-infrastructure endpoints from this same mainland-China residential connection. Current snapshot: see
+      <a href="https://github.com/lsl17625394467/china-reachability-api/blob/main/INDEX.md">INDEX.md</a>.
+      The table below is generated automatically, so it never goes stale:</p>
+    <iframe src="https://github.com/lsl17625394467/china-reachability-api/blob/main/INDEX.md" style="display:none"></iframe>
+    <p class="muted">Free check: <code>GET /audit?url=&lt;url&gt;</code> (status code only) ·
+      Paid full timings (DNS/TCP/TLS/TTFB/total) via x402 on Base: <code>/audit-plus-basic-1</code> $0.10,
+      <code>/audit-plus-pro-3</code> $0.30, <code>/audit-plus-max-5</code> $0.50.</p>
+  </section>
 </main>
 <p><a href="reachability.html">Hourly reachability digest</a> — which agent-infrastructure sites actually load from mainland China right now.</p><h2>MCP server</h2><p>Agents can call this directly: <code>{"mcpServers":{"china-reachability":{"url":"https://china-reach-audit.2390098382-380.workers.dev/mcp"}}}</code> — tools <code>china_reachability</code> and <code>x402_endpoint_check</code>.</p></body>
 </html>
