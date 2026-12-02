@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeChat link preview checker — is your link blocked in WeChat?</title>
+<meta name="description" content="Check whether a link fails in WeChat because of the MicroMessenger crawler (not the Great Firewall). Free: og:image, og:title, robots, and a real MicroMessenger-UA probe from a mainland China IP.">
+<link rel="canonical" href="https://lsl17625394467.github.io/china-reachability-api/wechat.html">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--fg:#e6e8ee;--muted:#9aa3b2;--ok:#38c172;--warn:#f6c343;--bad:#e05b5b;--acc:#5b8def}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}h1{font-size:28px;margin:0 0 8px}h2{font-size:19px;margin:32px 0 10px}
+p,li{color:#c9cfdb}a{color:var(--acc)}code{background:#22262f;padding:2px 6px;border-radius:4px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}input{flex:1;min-width:240px;background:var(--card);border:1px solid #2a2f3a;color:var(--fg);padding:11px 13px;border-radius:8px;font-size:15px}
+button{background:var(--acc);color:#fff;border:0;padding:11px 18px;border-radius:8px;font-size:15px;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+.res{background:var(--card);border:1px solid #262b35;border-radius:10px;padding:16px;margin-top:16px;display:none}
+.k{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #232833;font-size:14px}.k:last-child{border:0}
+.k b{font-weight:600}.good{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.muted{color:var(--muted)}
+ul{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Is your link blocked in WeChat?</h1>
+<p>Most “blocked in WeChat” reports are not the Great Firewall. They are the <b>MicroMessenger crawler</b> getting a different response than a normal browser — a login wall, a 403, a JS shell with no <code>og:image</code>, or a <code>robots.txt</code> that tells WeChat to go away.</p>
+<p>This checker fetches your URL twice from the same mainland-China residential host: once as Chrome, once as the WeChat in-app browser, then compares. Free, no signup.</p>
+
+<div class="row">
+  <input id="url" placeholder="https://your-site.com/article" value="https://example.com">
+  <button id="go">Check</button>
+</div>
+<div class="muted" id="hint">Free tier: 30 checks/hour per IP. Full timing data: <a href="/index.html#pricing">paid tiers</a>.</div>
+
+<div class="res" id="res"></div>
+
+<h2>What the result means</h2>
+<ul>
+  <li><b>micromessenger_gate = true</b> — WeChat's crawler got an error or a drastically smaller page than a browser did. This is a WeChat-specific block, and the fix is not your hosting region.</li>
+  <li><b>og:image missing / broken</b> — WeChat, Telegram and Slack render a text-only card.</li>
+  <li><b>robots.txt disallows MicroMessenger</b> — WeChat may skip preview generation entirely.</li>
+</ul>
+
+<h2>Fixing it</h2>
+<ul>
+  <li>Serve the same HTML to the MicroMessenger UA (or at least the <code>og:*</code> tags) instead of a login/JS wall.</li>
+  <li>Serve a lightweight page to WeChat instead of redirecting to an app store — WeChat skips cross-app jumps.</li>
+  <li>Use a region-appropriate HTTPS host and reference it in the ICP filing if you serve mainland users.</li>
+  <li>Check the domain at <code>urlsec.qq.com</code> — a manual report sometimes clears it.</li>
+</ul>
+
+<p class="muted"><a href="/index.html">Home</a> · <a href="/check.html">Reachability check</a> · <a href="/status.html">Live China reachability</a> · <a href="https://dev.to/lsl17625394467/why-is-my-link-blocked-in-wechat-it-is-not-the-great-firewall-1j2m">Write-up</a></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$("go").onclick = async () => {
+  const u = $("url").value.trim();
+  if (!u) return;
+  $("go").disabled = true; $("hint").textContent = "Fetching from a mainland China IP… (up to ~25s)";
+  const t0 = Date.now();
+  try {
+    const r = await fetch("https://china-reach-audit.2390098382-380.workers.dev/preview?url=" + encodeURIComponent(u));
+    const j = await r.json();
+    const gate = j.micromessenger_gate;
+    const rows = [
+      ["HTTP status", j.http_code ?? "—", j.ok ? "good" : "bad"],
+      ["Verdict", j.verdict ?? "—", j.verdict === "good" ? "good" : j.verdict === "needs_fixes" ? "warn" : "bad"],
+      ["WeChat gate", gate ? "YES — MicroMessenger gets a different response" : "no", gate ? "bad" : "good"],
+      ["MicroMessenger fetch", j.micromessenger ? (j.micromessenger.http_code ?? "—") + " / " + j.micromessenger.bytes + " bytes" : "—", ""],
+      ["og:title", j.title ? "present" : "missing", j.title ? "good" : "bad"],
+      ["og:image", j.image && j.image.ok ? j.image.width + "×" + j.image.height : "missing/broken", j.image && j.image.ok ? "good" : "bad"],
+    ];
+    $("res").style.display = "block";
+    $("res").innerHTML = rows.map(([k, v, c]) => `<div class="k"><span>${k}</span><b class="${c}">${v}</b></div>`).join("")
+      + (j.issues && j.issues.length ? `<div style="margin-top:10px"><b>Issues</b><ul>${j.issues.map(i => `<li class="${i.severity === "error" ? "bad" : "warn"}">${i.message}</li>`).join("")}</ul></div>` : "")
+      + `<div class="muted" style="margin-top:10px;font-size:13px">Checked in ${((Date.now() - t0) / 1000).toFixed(1)}s · report ${j.report_id || "—"}</div>`;
+    $("hint").textContent = "Free tier: 30 checks/hour per IP. Timing data + bulk checks: paid tiers.";
+  } catch (e) {
+    $("hint").textContent = "Request failed: " + e.message;
+  } finally { $("go").disabled = false; }
+};
+</script>
+</body>
+</html>
