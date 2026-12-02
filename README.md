@@ -71,3 +71,8 @@ A report is regenerated hourly from the same China IP for ~24 agent-infrastructu
 ## License
 
 MIT
+
+
+## Is it blocked in China?
+
+Measured status of 64 popular AI, developer, SaaS and social services from this same mainland-China host: https://lsl17625394467.github.io/china-reachability-api/blocked-in-china.html
