@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>China Reachability Audit API - measure any URL from a real mainland-China IP</title>
+<title>Test if your site is blocked in China — real mainland-IP checks (DNS/TCP/TLS/TTFB)</title>
 <meta name="description" content="Pay-per-call API (x402, USDC on Base) that measures HTTP status and DNS/TCP/TLS/TTFB timings from a real mainland-China residential IP with no VPN.">
 <style>
   :root { color-scheme: dark; }
@@ -19,12 +19,12 @@
   th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #1d232c; }
   .pill { display:inline-block; background:#132033; color:#7cc4ff; border-radius:999px; padding:2px 10px; font-size:12.5px; }
 </style>
-</head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I test if my website is blocked in China?","acceptedAnswer":{"@type":"Answer","text":"Run a request from a real mainland-China residential IP and compare DNS, TCP, TLS and TTFB against a control endpoint. A TLS reset after a fast DNS lookup points to SNI-level interference; a TCP connect that never completes points to IP-level filtering."}},{"@type":"Question","name":"Why does my site work everywhere except China?","acceptedAnswer":{"@type":"Answer","text":"Three common causes: SNI-based TLS resets, IP-level blackholing (TCP handshake never completes), and CDN edges that are reachable but slow by 5-10x. The free check returns per-stage timings so you can tell which one you have."}},{"@type":"Question","name":"Is the test from a VPN or datacenter?","acceptedAnswer":{"@type":"Answer","text":"No. Requests go out from a normal residential connection in mainland China with no proxy, which is what your users actually experience."}}]}</script></head>
 <body>
 <main>
   <span class="pill">x402 - USDC on Base - $0.50 / 3 URLs</span>
   <p style="margin:6px 0 18px"><a href="blocked-in-china.html"><strong>Is it blocked in China?</strong></a> — measured status of 64 popular services (updated 2026-12-02) · <a href="check.html">check your own URL</a> · <a href="status.html">live status</a></p>
-<h1>What does your site actually do from China?</h1>
+<h1>Test if your site is blocked in China</h1>
   <p class="lead">A pay-per-call API that measures a URL from a real Windows 11 workstation on a mainland-China residential IP, with no VPN: HTTP status, resolved edge IP, DNS/TCP/TLS/TTFB/total timings. Useful before a launch, during an incident, or when a provider says "it works from here".</p>
 
   <h2>Try the free tier (full timings for 1 URL)</h2>
