@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lsl17625394467.github.io/china-reachability-api/sitemap.xml
