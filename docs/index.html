@@ -26,9 +26,9 @@
   <h1>What does your site actually do from China?</h1>
   <p class="lead">A pay-per-call API that measures a URL from a real Windows 11 workstation on a mainland-China residential IP, with no VPN: HTTP status, resolved edge IP, DNS/TCP/TLS/TTFB/total timings. Useful before a launch, during an incident, or when a provider says "it works from here".</p>
 
-  <h2>Try the free tier (status only)</h2>
+  <h2>Try the free tier (full timings for 1 URL)</h2>
   <pre>curl "https://china-reach-audit.2390098382-380.workers.dev/audit?url=https://example.com"</pre>
-  <pre>{"ok":true,"url":"https://example.com","http_code":200,"region":"mainland China, residential CN IP, no VPN","measured_at":"2026-12-03T01:55:00.000Z","note":"free tier returns status only; full timings at /audit-plus-v2"}</pre>
+  <pre>{"ok":true,"url":"https://example.com","http_code":200,"region":"mainland China, residential CN IP, no VPN","measured_at":"2026-12-03T01:55:00.000Z","note":"free tier returns full timings for 1 URL; full timings at /audit-plus-v2"}</pre>
 
   <h2>Paid: full timings for up to 3 URLs</h2>
   <table>
