@@ -1,0 +1,25 @@
+name: Request a China reachability report
+description: Ask for a free measured report on up to 3 URLs, from a real mainland-China residential IP.
+title: "Report request: <your domain>"
+labels: ["report-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        I run checks from a normal residential connection in mainland China, no proxy, and publish the per-stage timings.
+        Free for up to 3 URLs. No account needed. I answer in this issue.
+  - type: input
+    id: urls
+    attributes:
+      label: URLs to check (max 3)
+      placeholder: https://example.com, https://api.example.com/health
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What you are seeing
+      description: User reports, error messages, region, what you already ruled out.
+      placeholder: Users in Shanghai report a timeout in the app since last week.
+    validations:
+      required: false
