@@ -1,0 +1,28 @@
+# China Reachability Audit
+
+> Measure any URL from a real mainland-China residential IP (no VPN): HTTP status, edge IP, DNS/TCP/TLS/TTFB/total timings, and a verdict (usable / slow / very_slow / blocked_or_unreachable). Free for one URL. Paid tiers return dated, citable reports with stable URLs, 3-5 URLs per call, via x402 (USDC on Base) or a manual on-chain order.
+
+## Free
+- [Check one URL](https://china-reach-audit.2390098382-380.workers.dev/audit?url=https://example.com): JSON, 120 requests/hour/IP.
+- [Is it blocked in China?](https://lsl17625394467.github.io/china-reachability-api/blocked-in-china.html): measured status + timings for 64 popular services.
+- [Link preview checker](https://china-reach-audit.2390098382-380.workers.dev/preview?url=https://example.com): how a URL renders in WeChat/Telegram/Slack (og tags, image size, crawler gating).
+- [Live status board](https://lsl17625394467.github.io/china-reachability-api/status.html): hourly re-measured index of agent-infrastructure endpoints.
+- [China Reachability Index](https://github.com/lsl17625394467/china-reachability-api/blob/main/INDEX.md): markdown data, 24 endpoints.
+
+## Paid (x402 v2, Base, USDC)
+- `GET /audit-plus-basic-1?url=…` — 1 URL, $0.10
+- `GET /audit-plus-pro-3?url=…&url2=…&url3=…` — 3 URLs, $0.30
+- `GET /audit-plus-max-5?url=…&url2=…&url3=…&url4=…&url5=…` — 5 URLs, $0.50
+- `GET /audit-plus-v2?url=…` — 5 URLs, $0.50 (compat alias)
+- Discovery: `/openapi.json`, `/.well-known/x402`. Every paid call returns `report_id`; `GET /report/<report_id>` is a stable, citable URL.
+- Manual order without an x402 client: send USDC on Base to `0x826119ae07FE1a2230c922AAcB1489E6828Df7dB`, then `GET /order?tx=<txhash>&url=…`.
+
+## Agents (MCP)
+- Remote MCP server: `https://china-reach-audit.2390098382-380.workers.dev/mcp` (streamable-http). Tools: `china_reachability`, `x402_endpoint_check`.
+- Official MCP registry entry: `io.github.lsl17625394467/china-reachability`.
+
+## Why this exists
+Most "is it blocked in China" answers are guesses. These are measurements from one Windows 11 workstation on a Chinese residential ISP, retried once on failure, published with timestamps. Snapshots are dated; routes change.
+
+## Contact
+GitHub issues: https://github.com/lsl17625394467/china-reachability-api/issues
