@@ -4,6 +4,8 @@ Measure what your site actually does **from a real mainland-China residential IP
 
 Landing page: <https://lsl17625394467.github.io/china-reachability-api/>
 
+Live digest: <https://lsl17625394467.github.io/china-reachability-api/reachability.html>
+
 ## Permanent endpoint
 
 ```
