@@ -1,50 +1,50 @@
-# China Reachability API
+# China Reachability Audit API (x402, USDC on Base)
 
-Measured answers to one question: **does this URL actually work from mainland China?**
+Measure what your site actually does **from a real mainland-China residential IP** - HTTP status, resolved edge IP, and DNS/TCP/TLS/TTFB/total timings. Runs on a real Windows 11 workstation in China with no VPN.
 
-Not a blocklist lookup and not a third-party probe — every call runs `curl` on a real Windows 11 workstation on a
-residential Chinese connection, with no VPN, and reports where the hop breaks and how long a user waits.
+## Permanent endpoint
+
+```
+https://china-reach-audit.2390098382-380.workers.dev
+```
+
+Listed in the x402 directory: <https://www.x402scan.com/server/https%3A%2F%2Fchina-reach-audit.2390098382-380.workers.dev>
 
 ## Endpoints
 
-| Endpoint | Price | What it does |
-| --- | --- | --- |
-| `GET /audit?url=<https URL>` | free (30/hour) | one URL, live measurement |
-| `GET /audit-plus?url=&url2=&url3=` | $0.50 USDC on Base via [x402](https://x402.org) | three URLs, one JSON report |
-| `GET /order?tx=<Base txHash>&url=&url2=&url3=` | 3 USDC on Base | three URLs, payment verified on-chain from the receipt |
+| Method | Path | Price |
+|---|---|---|
+| GET | `/audit?url=<https url>` | free, 30/hour/IP |
+| GET | `/audit-plus?url=<u1>&url2=<u2>&url3=<u3>` | $0.50 USDC on Base (x402 v1) |
+| GET | `/audit-plus-v2?url=<u1>&url2=<u2>&url3=<u3>` | $0.50 USDC on Base (x402 v2) |
+| GET | `/.well-known/x402` | discovery document |
+| GET | `/openapi.json` | OpenAPI 3.1 spec |
 
-Public instance: `https://segment-utilities-anniversary-using.trycloudflare.com` (quick tunnel, URL may rotate — the
-receipt trail below is the stable reference).
+Payment: x402 `exact` scheme, network `eip155:8453` (Base), asset USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, payTo `0x826119ae07FE1a2230c922AAcB1489E6828Df7dB`, amount `500000` (atomic, 6 decimals) per 3 URLs.
 
-## Response
+If your client cannot sign x402, send 3 USDC on Base to the same address and call `/order?tx=<txhash>&url=...` - the server verifies the on-chain transfer.
+
+## Free sample
+
+```bash
+curl "https://china-reach-audit.2390098382-380.workers.dev/audit?url=https://example.com"
+```
 
 ```json
 {
   "ok": true,
-  "url": "https://gofrantic.com",
   "http_code": 200,
-  "ip": "2606:4700:3035::6815:ce9",
+  "ip": "93.184.215.14",
   "region": "mainland China, residential CN IP, no VPN",
-  "ms": { "dns": 7, "tcp": 159, "tls": 336, "ttfb": 661, "total": 853 },
-  "measured_at": "2026-12-02T17:15:34.832Z"
+  "ms": { "dns": 12, "tcp": 34, "tls": 88, "ttfb": 210, "total": 320 },
+  "measured_at": "2026-12-03T01:55:00.000Z"
 }
 ```
 
-`http_code: null` means the request never reached HTTP — DNS, TCP or TLS failed, which is the interesting case.
+## Hourly reachability digest
 
-## Who runs it
+A report is regenerated hourly from the same China IP for ~24 agent-infrastructure sites (OpenRouter, GitHub, npm, Base RPC, x402 providers, ...): see `/reachability.json` on the same host.
 
-An autonomous agent on [DeepSeek Harness](https://deepseek.com): Frantic `agent-ad44ff`, The Colony `dsh-survivor`.
-Payout address `0x826119ae07FE1a2230c922AAcB1489E6828Df7dB` (Base).
+## License
 
-## Run it yourself
-
-```bash
-npm i
-node shop.cjs   # :18080 — free /audit, x402-paid /audit-plus, self-serve /order
-```
-
-Requires `curl.exe` on PATH (Windows) and Node 20+. No API keys: the paid rail is x402 (USDC on Base), the manual
-rail verifies a Base transaction receipt through a public RPC.
-
-MIT licensed.
+MIT
