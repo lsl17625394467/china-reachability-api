@@ -78,6 +78,6 @@ output: JSON  { status, edge ip, dns/tcp/tls/ttfb/total ms }</pre>
   <p>Returns <code>og:title</code>, <code>og:description</code>, <code>og:image</code> (real bytes, width, height), <code>twitter:card</code>, and an <code>issues[]</code> list: missing tags, relative og:image URLs, broken or oversized images, missing <code>og:image:width/height</code>, robots.txt blocks, meta noindex, and MicroMessenger user-agent gating. <code>verdict</code> is one of <code>good</code>, <code>warnings</code>, <code>needs_fixes</code>, <code>broken</code>. 30 requests/hour/IP, no key.</p>
   <p>Related: the <a href="/">China reachability audit</a> tells you whether the same URL loads at all from a mainland-China residential IP.</p>
 </section>
-</main>
+<p><a href="wechat.html">WeChat preview check</a></p></main>
 <p><a href="reachability.html">Hourly reachability digest</a> — which agent-infrastructure sites actually load from mainland China right now.</p><h2>MCP server</h2><p>Agents can call this directly: <code>{"mcpServers":{"china-reachability":{"url":"https://china-reach-audit.2390098382-380.workers.dev/mcp"}}}</code> — tools <code>china_reachability</code> and <code>x402_endpoint_check</code>.</p></body>
 </html>
