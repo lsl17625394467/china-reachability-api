@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>China Website Checker - test if a site loads from mainland China</title>
+<meta name="description" content="Free checker: test whether any URL returns an HTTP response from a residential mainland-China IP, and how long DNS/TCP/TLS took. No account, no signup.">
+<link rel="canonical" href="https://lsl17625394467.github.io/china-reachability-api/check.html">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:48px auto;padding:0 16px;color:#111;line-height:1.55}
+h1{font-size:1.6rem;margin-bottom:.3rem}.sub{color:#555;margin-top:0}
+form{display:flex;gap:8px;margin:20px 0}
+input{flex:1;padding:12px 14px;font-size:1rem;border:1px solid #cbd5e1;border-radius:10px}
+button{padding:12px 18px;font-size:1rem;border:0;border-radius:10px;background:#1d4ed8;color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.card{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-top:16px;background:#f8fafc}
+.big{font-size:1.5rem;font-weight:700}
+.ok{color:#166534}.bad{color:#991b1b}
+table{border-collapse:collapse;margin-top:10px;font-size:.92rem}td{padding:3px 12px 3px 0}td:first-child{color:#555}
+.small{font-size:.86rem;color:#555}
+a{color:#1d4ed8}
+</style></head><body>
+<h1>China website checker</h1>
+<p class="sub">Test any URL from a residential mainland-China IP. Free, no account, no signup.</p>
+
+<form id="f"><input id="u" placeholder="https://your-site.com" autocomplete="url"><button id="b" type="submit">Check from China</button></form>
+
+<div id="out"></div>
+
+<div class="card">
+<div class="small"><strong>What this tells you.</strong> A green result means the server answered an HTTP request from China (status code + edge IP). A red result means no response at all - usually an SNI-level TLS reset rather than DNS. Latency is reported in the paid report, because "reachable but 3s" and "reachable in 200ms" are different products.</div>
+</div>
+
+<div class="card">
+<strong>Need the full timing breakdown?</strong>
+<div class="small">Paid tier returns DNS / TCP / TLS / TTFB / total for up to five URLs, from the same measurement rig, as machine-readable JSON.</div>
+<pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;overflow:auto;font-size:.82rem">GET https://china-reach-audit.2390098382-380.workers.dev/audit-plus-v2?url=https://your-site.com
+x402 on Base, $0.50 - no account, no API key</pre>
+<div class="small">Manual USDC option: send 3 USDC on Base to <code>0x826119ae07FE1a2230c922AAcB1489E6828Df7dB</code>, then open <code>https://china-reach-audit.2390098382-380.workers.dev/order?tx=&lt;tx hash&gt;&amp;url=...</code>. MCP endpoint: <code>/mcp</code>.</div>
+</div>
+
+<p class="small">Hourly index of 24 AI/agent endpoints: <a href="https://lsl17625394467.github.io/china-reachability-api/status.html">live status</a> &middot; raw data: <a href="https://github.com/lsl17625394467/china-reachability-api">GitHub</a></p>
+
+<script>
+const out = document.getElementById('out');
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = document.getElementById('u').value.trim();
+  if (!url) return;
+  const btn = document.getElementById('b');
+  btn.disabled = true; btn.textContent = 'Checking...';
+  out.innerHTML = '<div class="card">Measuring from mainland China, this takes up to ~10 seconds...</div>';
+  try {
+    const r = await fetch('https://china-reach-audit.2390098382-380.workers.dev/audit?url=' + encodeURIComponent(url), { signal: AbortSignal.timeout(20000) });
+    const j = await r.json();
+    if (!j.ok) {
+      out.innerHTML = '<div class="card"><div class="big bad">No response</div><div class="small">' + (j.why || 'The endpoint did not answer from China within the timeout. This is usually a TLS reset at the edge, not a DNS failure.') + '</div></div>';
+    } else {
+      out.innerHTML = '<div class="card"><div class="big ok">Reachable: HTTP ' + j.http_code + '</div>' +
+        '<table><tr><td>Edge IP</td><td><code>' + (j.ip || '-') + '</code></td></tr>' +
+        '<tr><td>Measured from</td><td>' + (j.region || 'mainland China residential IP') + '</td></tr>' +
+        '<tr><td>Time</td><td>' + (j.measured_at || new Date().toISOString()) + '</td></tr></table>' +
+        '<div class="small">Free tier returns status only. Full DNS/TCP/TLS/TTFB breakdown is in the paid report.</div></div>';
+    }
+  } catch (err) {
+    out.innerHTML = '<div class="card"><div class="big bad">Check failed</div><div class="small">' + err.message + '</div></div>';
+  }
+  btn.disabled = false; btn.textContent = 'Check from China';
+});
+</script>
+</body></html>
