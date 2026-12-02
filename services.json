@@ -1,0 +1,959 @@
+{
+ "at": "2026-12-02T20:03:28.631Z",
+ "results": [
+  {
+   "name": "Anthropic API",
+   "url": "https://api.anthropic.com",
+   "cat": "AI API",
+   "code": 403,
+   "verdict": "usable",
+   "ms": {
+    "dns": 12,
+    "tcp": 225,
+    "tls": 499,
+    "ttfb": 732,
+    "total": 732
+   },
+   "report_id": "834471fb8104"
+  },
+  {
+   "name": "Groq",
+   "url": "https://api.groq.com",
+   "cat": "AI API",
+   "code": 403,
+   "verdict": "usable",
+   "ms": {
+    "dns": 18,
+    "tcp": 82,
+    "tls": 155,
+    "ttfb": 226,
+    "total": 226
+   },
+   "report_id": "7dda7cbda261"
+  },
+  {
+   "name": "GitLab",
+   "url": "https://gitlab.com",
+   "cat": "Dev",
+   "code": 301,
+   "verdict": "usable",
+   "ms": {
+    "dns": 14,
+    "tcp": 202,
+    "tls": 403,
+    "ttfb": 780,
+    "total": 780
+   },
+   "report_id": "eb5503d35faa"
+  },
+  {
+   "name": "npm registry",
+   "url": "https://registry.npmjs.org",
+   "cat": "Dev",
+   "code": 200,
+   "verdict": "usable",
+   "ms": {
+    "dns": 13,
+    "tcp": 179,
+    "tls": 525,
+    "ttfb": 699,
+    "total": 699
+   },
+   "report_id": "7e34fda72e87"
+  },
+  {
+   "name": "Vercel",
+   "url": "https://vercel.com",
+   "cat": "Hosting",
+   "code": 200,
+   "verdict": "usable",
+   "ms": {
+    "dns": 20,
+    "tcp": 83,
+    "tls": 154,
+    "ttfb": 288,
+    "total": 538
+   },
+   "report_id": "646e7a60f880"
+  },
+  {
+   "name": "Azure Portal",
+   "url": "https://portal.azure.com",
+   "cat": "Cloud",
+   "code": 403,
+   "verdict": "usable",
+   "ms": {
+    "dns": 158,
+    "tcp": 98,
+    "tls": 170,
+    "ttfb": 234,
+    "total": 234
+   },
+   "report_id": "85253f5ffe52"
+  },
+  {
+   "name": "Notion",
+   "url": "https://www.notion.so",
+   "cat": "Productivity",
+   "code": 301,
+   "verdict": "usable",
+   "ms": {
+    "dns": 20,
+    "tcp": 189,
+    "tls": 367,
+    "ttfb": 728,
+    "total": 732
+   },
+   "report_id": "fd9b2c6862ec"
+  },
+  {
+   "name": "Airtable",
+   "url": "https://airtable.com",
+   "cat": "Productivity",
+   "code": 301,
+   "verdict": "usable",
+   "ms": {
+    "dns": 19,
+    "tcp": 169,
+    "tls": 324,
+    "ttfb": 551,
+    "total": 552
+   },
+   "report_id": "dc3ca29e9d0a"
+  },
+  {
+   "name": "Outlook",
+   "url": "https://outlook.live.com",
+   "cat": "Email",
+   "code": 301,
+   "verdict": "usable",
+   "ms": {
+    "dns": 12,
+    "tcp": 112,
+    "tls": 219,
+    "ttfb": 317,
+    "total": 317
+   },
+   "report_id": "e6993a588588"
+  },
+  {
+   "name": "Stripe",
+   "url": "https://stripe.com",
+   "cat": "Payments",
+   "code": 307,
+   "verdict": "usable",
+   "ms": {
+    "dns": 18,
+    "tcp": 84,
+    "tls": 156,
+    "ttfb": 434,
+    "total": 434
+   },
+   "report_id": "c8047eab6713"
+  },
+  {
+   "name": "PayPal",
+   "url": "https://www.paypal.com",
+   "cat": "Payments",
+   "code": 302,
+   "verdict": "usable",
+   "ms": {
+    "dns": 16,
+    "tcp": 60,
+    "tls": 744,
+    "ttfb": 791,
+    "total": 791
+   },
+   "report_id": "59d5f52c5ecf"
+  },
+  {
+   "name": "Shopify",
+   "url": "https://www.shopify.com",
+   "cat": "Commerce",
+   "code": 200,
+   "verdict": "usable",
+   "ms": {
+    "dns": 16,
+    "tcp": 79,
+    "tls": 203,
+    "ttfb": 298,
+    "total": 562
+   },
+   "report_id": "83db132ba737"
+  },
+  {
+   "name": "HubSpot",
+   "url": "https://www.hubspot.com",
+   "cat": "CRM",
+   "code": 200,
+   "verdict": "usable",
+   "ms": {
+    "dns": 18,
+    "tcp": 82,
+    "tls": 210,
+    "ttfb": 515,
+    "total": 794
+   },
+   "report_id": "5a60441d6aa1"
+  },
+  {
+   "name": "LinkedIn",
+   "url": "https://www.linkedin.com",
+   "cat": "Social",
+   "code": 302,
+   "verdict": "usable",
+   "ms": {
+    "dns": 7,
+    "tcp": 16,
+    "tls": 42,
+    "ttfb": 232,
+    "total": 232
+   },
+   "report_id": "5a8e352520fb"
+  },
+  {
+   "name": "Claude",
+   "url": "https://claude.ai",
+   "cat": "AI",
+   "code": 302,
+   "verdict": "slow",
+   "ms": {
+    "dns": 12,
+    "tcp": 225,
+    "tls": 1533,
+    "ttfb": 1750,
+    "total": 1750
+   },
+   "report_id": "55eb6d3f676e"
+  },
+  {
+   "name": "OpenRouter",
+   "url": "https://openrouter.ai",
+   "cat": "AI API",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 19,
+    "tcp": 205,
+    "tls": 398,
+    "ttfb": 622,
+    "total": 1166
+   },
+   "report_id": "a47ce8aa22ce"
+  },
+  {
+   "name": "Replicate",
+   "url": "https://replicate.com",
+   "cat": "AI",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 123,
+    "tcp": 170,
+    "tls": 366,
+    "ttfb": 1033,
+    "total": 1465
+   },
+   "report_id": "cc046dc375cf"
+  },
+  {
+   "name": "PyPI",
+   "url": "https://pypi.org",
+   "cat": "Dev",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 20,
+    "tcp": 461,
+    "tls": 810,
+    "ttfb": 1054,
+    "total": 1111
+   },
+   "report_id": "d81be42dda43"
+  },
+  {
+   "name": "Stack Overflow",
+   "url": "https://stackoverflow.com",
+   "cat": "Dev",
+   "code": 403,
+   "verdict": "slow",
+   "ms": {
+    "dns": 15,
+    "tcp": 155,
+    "tls": 1269,
+    "ttfb": 1414,
+    "total": 1414
+   },
+   "report_id": "aef48596028b"
+  },
+  {
+   "name": "Netlify",
+   "url": "https://www.netlify.com",
+   "cat": "Hosting",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 18,
+    "tcp": 199,
+    "tls": 1361,
+    "ttfb": 1547,
+    "total": 2263
+   },
+   "report_id": "42233e11d7a1"
+  },
+  {
+   "name": "Cloudflare",
+   "url": "https://www.cloudflare.com",
+   "cat": "Hosting",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 18,
+    "tcp": 240,
+    "tls": 470,
+    "ttfb": 837,
+    "total": 2019
+   },
+   "report_id": "1a84071dea7f"
+  },
+  {
+   "name": "DigitalOcean",
+   "url": "https://www.digitalocean.com",
+   "cat": "Cloud",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 17,
+    "tcp": 181,
+    "tls": 411,
+    "ttfb": 602,
+    "total": 1163
+   },
+   "report_id": "def28fd31237"
+  },
+  {
+   "name": "AWS Console",
+   "url": "https://console.aws.amazon.com",
+   "cat": "Cloud",
+   "code": 302,
+   "verdict": "slow",
+   "ms": {
+    "dns": 19,
+    "tcp": 83,
+    "tls": 1498,
+    "ttfb": 1788,
+    "total": 1788
+   },
+   "report_id": "6cf78b1c9c25"
+  },
+  {
+   "name": "Slack",
+   "url": "https://slack.com",
+   "cat": "Productivity",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 19,
+    "tcp": 94,
+    "tls": 1535,
+    "ttfb": 1873,
+    "total": 2092
+   },
+   "report_id": "4b1bdac67fc0"
+  },
+  {
+   "name": "Zoom",
+   "url": "https://zoom.us",
+   "cat": "Meetings",
+   "code": 301,
+   "verdict": "slow",
+   "ms": {
+    "dns": 12,
+    "tcp": 225,
+    "tls": 962,
+    "ttfb": 1181,
+    "total": 1181
+   },
+   "report_id": "3ff086135c77"
+  },
+  {
+   "name": "Figma",
+   "url": "https://www.figma.com",
+   "cat": "Design",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 18,
+    "tcp": 174,
+    "tls": 1209,
+    "ttfb": 1381,
+    "total": 2365
+   },
+   "report_id": "6fa62f2d723b"
+  },
+  {
+   "name": "Miro",
+   "url": "https://miro.com",
+   "cat": "Design",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 19,
+    "tcp": 160,
+    "tls": 960,
+    "ttfb": 1304,
+    "total": 2098
+   },
+   "report_id": "0906f0b2e6ba"
+  },
+  {
+   "name": "Canva",
+   "url": "https://www.canva.com",
+   "cat": "Design",
+   "code": 403,
+   "verdict": "slow",
+   "ms": {
+    "dns": 19,
+    "tcp": 210,
+    "tls": 409,
+    "ttfb": 608,
+    "total": 1388
+   },
+   "report_id": "b2673110686d"
+  },
+  {
+   "name": "Trello",
+   "url": "https://trello.com",
+   "cat": "Productivity",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 18,
+    "tcp": 173,
+    "tls": 334,
+    "ttfb": 509,
+    "total": 1138
+   },
+   "report_id": "22e47beda1f5"
+  },
+  {
+   "name": "Asana",
+   "url": "https://asana.com",
+   "cat": "Productivity",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 99,
+    "tcp": 99,
+    "tls": 1178,
+    "ttfb": 1277,
+    "total": 1531
+   },
+   "report_id": "ef5771577930"
+  },
+  {
+   "name": "Linear",
+   "url": "https://linear.app",
+   "cat": "Productivity",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 18,
+    "tcp": 82,
+    "tls": 154,
+    "ttfb": 902,
+    "total": 1228
+   },
+   "report_id": "e315bd4c95b3"
+  },
+  {
+   "name": "Jira",
+   "url": "https://www.atlassian.com/software/jira",
+   "cat": "Dev",
+   "code": 200,
+   "verdict": "slow",
+   "ms": {
+    "dns": 17,
+    "tcp": 254,
+    "tls": 467,
+    "ttfb": 959,
+    "total": 2028
+   },
+   "report_id": "82adffac16d2"
+  },
+  {
+   "name": "Salesforce",
+   "url": "https://www.salesforce.com",
+   "cat": "CRM",
+   "code": 302,
+   "verdict": "slow",
+   "ms": {
+    "dns": 17,
+    "tcp": 306,
+    "tls": 602,
+    "ttfb": 934,
+    "total": 934
+   },
+   "report_id": "f27f76a0ca9d"
+  },
+  {
+   "name": "Netflix",
+   "url": "https://www.netflix.com",
+   "cat": "Media",
+   "code": 403,
+   "verdict": "slow",
+   "ms": {
+    "dns": 14,
+    "tcp": 163,
+    "tls": 841,
+    "ttfb": 1016,
+    "total": 1016
+   },
+   "report_id": "5df4f6aab993"
+  },
+  {
+   "name": "Bitbucket",
+   "url": "https://bitbucket.org",
+   "cat": "Dev",
+   "code": 200,
+   "verdict": "very_slow",
+   "ms": {
+    "dns": 19,
+    "tcp": 138,
+    "tls": 2104,
+    "ttfb": 2581,
+    "total": 3402
+   },
+   "report_id": "f37b6821a8d5"
+  },
+  {
+   "name": "Heroku",
+   "url": "https://www.heroku.com",
+   "cat": "Hosting",
+   "code": 200,
+   "verdict": "very_slow",
+   "ms": {
+    "dns": 119,
+    "tcp": 184,
+    "tls": 2231,
+    "ttfb": 2389,
+    "total": 3153
+   },
+   "report_id": "c98cc374d3c7"
+  },
+  {
+   "name": "ChatGPT",
+   "url": "https://chatgpt.com",
+   "cat": "AI",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21250,
+    "total": 21250
+   },
+   "report_id": "c9abc0434904"
+  },
+  {
+   "name": "Gemini",
+   "url": "https://gemini.google.com",
+   "cat": "AI",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 5,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21250,
+    "total": 21250
+   },
+   "report_id": "83249b764f83"
+  },
+  {
+   "name": "OpenAI API",
+   "url": "https://api.openai.com",
+   "cat": "AI API",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21256,
+    "total": 21256
+   },
+   "report_id": "eb4e13259a77"
+  },
+  {
+   "name": "Hugging Face",
+   "url": "https://huggingface.co",
+   "cat": "AI",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 6,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21241,
+    "total": 21241
+   },
+   "report_id": "6c6cfbef8ced"
+  },
+  {
+   "name": "Mistral",
+   "url": "https://api.mistral.ai",
+   "cat": "AI API",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 8,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21249,
+    "total": 21249
+   },
+   "report_id": "e215e60486f9"
+  },
+  {
+   "name": "Perplexity",
+   "url": "https://www.perplexity.ai",
+   "cat": "AI",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21236,
+    "total": 21236
+   },
+   "report_id": "06e3be764abd"
+  },
+  {
+   "name": "Copilot",
+   "url": "https://copilot.microsoft.com",
+   "cat": "AI",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 5,
+    "tcp": 16,
+    "tls": 0,
+    "ttfb": 25,
+    "total": 25
+   },
+   "report_id": "c9f94d8c5823"
+  },
+  {
+   "name": "GitHub",
+   "url": "https://github.com",
+   "cat": "Dev",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 90,
+    "tls": 179,
+    "ttfb": 0,
+    "total": 19425
+   },
+   "report_id": "27482495d5e6"
+  },
+  {
+   "name": "Docker Hub",
+   "url": "https://hub.docker.com",
+   "cat": "Dev",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 8,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21296,
+    "total": 21296
+   },
+   "report_id": "400c60f35a64"
+  },
+  {
+   "name": "Google Cloud",
+   "url": "https://console.cloud.google.com",
+   "cat": "Cloud",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 23,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 22914,
+    "total": 22914
+   },
+   "report_id": "be5662588276"
+  },
+  {
+   "name": "Discord",
+   "url": "https://discord.com",
+   "cat": "Chat",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21252,
+    "total": 21252
+   },
+   "report_id": "57fa37dcff46"
+  },
+  {
+   "name": "Dropbox",
+   "url": "https://www.dropbox.com",
+   "cat": "Storage",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21239,
+    "total": 21239
+   },
+   "report_id": "02a602378e8b"
+  },
+  {
+   "name": "Google Drive",
+   "url": "https://drive.google.com",
+   "cat": "Storage",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 8,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21270,
+    "total": 21270
+   },
+   "report_id": "ff53cb55b832"
+  },
+  {
+   "name": "OneDrive",
+   "url": "https://onedrive.live.com",
+   "cat": "Storage",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21259,
+    "total": 21259
+   },
+   "report_id": "e7f62ef37b98"
+  },
+  {
+   "name": "Gmail",
+   "url": "https://mail.google.com",
+   "cat": "Email",
+   "code": 0,
+   "verdict": "unreachable",
+   "ms": null,
+   "report_id": null
+  },
+  {
+   "name": "X (Twitter)",
+   "url": "https://x.com",
+   "cat": "Social",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 399,
+    "tls": 0,
+    "ttfb": 15589,
+    "total": 15589
+   },
+   "report_id": "ec9ddba34a4a"
+  },
+  {
+   "name": "Facebook",
+   "url": "https://www.facebook.com",
+   "cat": "Social",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21243,
+    "total": 21243
+   },
+   "report_id": "a70a084fb8f5"
+  },
+  {
+   "name": "Instagram",
+   "url": "https://www.instagram.com",
+   "cat": "Social",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21255,
+    "total": 21255
+   },
+   "report_id": "06c235d1c1dd"
+  },
+  {
+   "name": "YouTube",
+   "url": "https://www.youtube.com",
+   "cat": "Social",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 8,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21243,
+    "total": 21243
+   },
+   "report_id": "45b395fc1dec"
+  },
+  {
+   "name": "Reddit",
+   "url": "https://www.reddit.com",
+   "cat": "Social",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21255,
+    "total": 21255
+   },
+   "report_id": "690a8413aa18"
+  },
+  {
+   "name": "Medium",
+   "url": "https://medium.com",
+   "cat": "Publishing",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21253,
+    "total": 21253
+   },
+   "report_id": "d0880e7ba6ba"
+  },
+  {
+   "name": "Substack",
+   "url": "https://substack.com",
+   "cat": "Publishing",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21251,
+    "total": 21251
+   },
+   "report_id": "36dea9049c28"
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://www.wikipedia.org",
+   "cat": "Reference",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 12,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21246,
+    "total": 21246
+   },
+   "report_id": "b5df7ae2402c"
+  },
+  {
+   "name": "Telegram",
+   "url": "https://telegram.org",
+   "cat": "Chat",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 6,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21245,
+    "total": 21245
+   },
+   "report_id": "fe8b68a4ee23"
+  },
+  {
+   "name": "WhatsApp",
+   "url": "https://www.whatsapp.com",
+   "cat": "Chat",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 7,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21270,
+    "total": 21270
+   },
+   "report_id": "b10d205c5b28"
+  },
+  {
+   "name": "Signal",
+   "url": "https://signal.org",
+   "cat": "Chat",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 8,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21260,
+    "total": 21260
+   },
+   "report_id": "3ab2d53acec5"
+  },
+  {
+   "name": "Steam",
+   "url": "https://store.steampowered.com",
+   "cat": "Gaming",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 6,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21057,
+    "total": 21057
+   },
+   "report_id": "a2d24ebf6ceb"
+  },
+  {
+   "name": "Spotify",
+   "url": "https://open.spotify.com",
+   "cat": "Media",
+   "code": null,
+   "verdict": "blocked_or_unreachable",
+   "ms": {
+    "dns": 6,
+    "tcp": 0,
+    "tls": 0,
+    "ttfb": 21244,
+    "total": 21244
+   },
+   "report_id": "618bf5bfb823"
+  }
+ ]
+}
