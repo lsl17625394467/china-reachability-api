@@ -1,0 +1,29 @@
+{
+  "name": "china-reach-mcp",
+  "version": "0.1.0",
+  "description": "MCP server: measure real mainland-China reachability for URLs and validate x402 paid API endpoints. Zero dependencies, stdio transport.",
+  "bin": {
+    "china-reach-mcp": "index.cjs"
+  },
+  "files": [
+    "index.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "china",
+    "reachability",
+    "x402",
+    "claude",
+    "cursor",
+    "network"
+  ],
+  "homepage": "https://china-reach-audit.2390098382-380.workers.dev/",
+  "license": "MIT",
+  "author": "china-reach contributors"
+}
