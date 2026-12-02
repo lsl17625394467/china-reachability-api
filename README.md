@@ -6,6 +6,18 @@ Landing page: <https://lsl17625394467.github.io/china-reachability-api/>
 
 Live digest: <https://lsl17625394467.github.io/china-reachability-api/reachability.html>
 
+## Use it as an MCP server
+
+```json
+{
+  "mcpServers": {
+    "china-reachability": { "url": "https://china-reach-audit.2390098382-380.workers.dev/mcp" }
+  }
+}
+```
+
+Tools: `china_reachability` (up to 3 URLs, real CN timings) and `x402_endpoint_check` (validates an x402 402 challenge).
+
 ## Permanent endpoint
 
 ```
