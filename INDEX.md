@@ -1,36 +1,36 @@
 # China Reachability Index
 
 Measured from a real Windows 11 workstation on a **mainland-China residential connection** (no VPN, no CDN edge).
-Generated: 2026-12-02T18:55:28.182Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
+Generated: 2026-12-02T19:55:28.283Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
 
-Summary: **20/24 usable**, 4 blocked or slow.
+Summary: **19/24 usable**, 5 blocked or slow.
 
 | Target | HTTP | TTFB ms | total ms | verdict |
 |---|---|---|---|---|
-| openrouter.ai | 200 | 660 | 1377 | usable |
-| gofrantic.com | 200 | 799 | 1057 | usable |
-| thecolony.ai | 200 | 961 | 1521 | usable |
-| make.fun | 200 | 725 | 910 | usable |
-| github.com | 200 | 276 | 692 | usable |
-| api.github.com | 200 | 275 | 275 | usable |
-| npmjs.com | 301 | 678 | 678 | usable |
-| huggingface.co | fail | 12005 | 12005 | connection failed before HTTP |
-| x402.org | 200 | 679 | 863 | usable |
-| agentic.market | 200 | 1226 | 1456 | usable |
-| api.cdp.coinbase.com | fail | 12014 | 12014 | connection failed before HTTP |
-| basescan.org | 403 | 587 | 589 | usable |
-| mainnet.base.org | 405 | 233 | 233 | usable |
-| solana.com | fail | 12003 | 12003 | connection failed before HTTP |
+| openrouter.ai | 200 | 586 | 1199 | usable |
+| gofrantic.com | 200 | 847 | 1166 | usable |
+| thecolony.ai | 200 | 676 | 1070 | usable |
+| make.fun | 200 | 765 | 966 | usable |
+| github.com | fail | 0 | 12008 | connection failed before HTTP |
+| api.github.com | 200 | 298 | 298 | usable |
+| npmjs.com | 301 | 612 | 612 | usable |
+| huggingface.co | fail | 12002 | 12002 | connection failed before HTTP |
+| x402.org | 200 | 989 | 1229 | usable |
+| agentic.market | 200 | 1672 | 1749 | usable |
+| api.cdp.coinbase.com | fail | 12012 | 12012 | connection failed before HTTP |
+| basescan.org | 403 | 637 | 637 | usable |
+| mainnet.base.org | 405 | 228 | 228 | usable |
+| solana.com | fail | 12002 | 12002 | connection failed before HTTP |
 | stripe.com | 307 | 426 | 426 | usable |
-| anthropic.com | 301 | 673 | 673 | usable |
-| openai.com | 200 | 273 | 486 | usable |
-| api.openai.com | fail | 12009 | 12009 | connection failed before HTTP |
-| together.ai | 301 | 654 | 654 | usable |
-| groq.com | 200 | 416 | 479 | usable |
-| ollama.com | 200 | 844 | 910 | usable |
-| cloudflare.com | 301 | 672 | 672 | usable |
-| vercel.com | 200 | 263 | 517 | usable |
-| linear.app | 200 | 635 | 969 | usable |
+| anthropic.com | 301 | 612 | 612 | usable |
+| openai.com | 200 | 295 | 505 | usable |
+| api.openai.com | fail | 12008 | 12008 | connection failed before HTTP |
+| together.ai | 301 | 830 | 830 | usable |
+| groq.com | 200 | 274 | 337 | usable |
+| ollama.com | 200 | 768 | 813 | usable |
+| cloudflare.com | 301 | 676 | 676 | usable |
+| vercel.com | 200 | 256 | 508 | usable |
+| linear.app | 200 | 741 | 1073 | usable |
 
 ## What this means for agent infrastructure
 
