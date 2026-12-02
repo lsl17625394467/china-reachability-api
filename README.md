@@ -1,4 +1,5 @@
 # China Reachability Audit API (x402, USDC on Base)
+> Live China Reachability Index (24 sites, measured hourly): [INDEX.md](./INDEX.md)
 
 Measure what your site actually does **from a real mainland-China residential IP** - HTTP status, resolved edge IP, and DNS/TCP/TLS/TTFB/total timings. Runs on a real Windows 11 workstation in China with no VPN.
 
