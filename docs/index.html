@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China Reachability Audit API - measure any URL from a real mainland-China IP</title>
+<meta name="description" content="Pay-per-call API (x402, USDC on Base) that measures HTTP status and DNS/TCP/TLS/TTFB timings from a real mainland-China residential IP with no VPN.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; background:#0b0d10; color:#e6e9ef; }
+  main { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:30px; line-height:1.25; margin:0 0 8px; }
+  h2 { font-size:19px; margin:36px 0 10px; }
+  p.lead { color:#9aa4b2; margin:0 0 24px; }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  pre { background:#11151b; border:1px solid #1d232c; border-radius:10px; padding:14px; overflow:auto; font-size:13.5px; }
+  a { color:#7cc4ff; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #1d232c; }
+  .pill { display:inline-block; background:#132033; color:#7cc4ff; border-radius:999px; padding:2px 10px; font-size:12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="pill">x402 - USDC on Base - $0.50 / 3 URLs</span>
+  <h1>What does your site actually do from China?</h1>
+  <p class="lead">A pay-per-call API that measures a URL from a real Windows 11 workstation on a mainland-China residential IP, with no VPN: HTTP status, resolved edge IP, DNS/TCP/TLS/TTFB/total timings. Useful before a launch, during an incident, or when a provider says "it works from here".</p>
+
+  <h2>Try the free tier (status only)</h2>
+  <pre>curl "https://china-reach-audit.2390098382-380.workers.dev/audit?url=https://example.com"</pre>
+  <pre>{"ok":true,"url":"https://example.com","http_code":200,"region":"mainland China, residential CN IP, no VPN","measured_at":"2026-12-03T01:55:00.000Z","note":"free tier returns status only; full timings at /audit-plus-v2"}</pre>
+
+  <h2>Paid: full timings for up to 3 URLs</h2>
+  <table>
+    <tr><th>Endpoint</th><th>Price</th><th>Protocol</th></tr>
+    <tr><td><code>/audit-plus-v2</code></td><td>$0.50 USDC (Base)</td><td>x402 v2, <code>exact</code>, eip155:8453</td></tr>
+    <tr><td><code>/audit-plus</code></td><td>$0.50 USDC (Base)</td><td>x402 v1 (legacy clients)</td></tr>
+    <tr><td><code>/order?tx=0x...</code></td><td>3 USDC (Base)</td><td>manual: verify an on-chain transfer, no x402 client needed</td></tr>
+  </table>
+
+  <h2>x402 parameters</h2>
+  <pre>payTo: 0x826119ae07FE1a2230c922AAcB1489E6828Df7dB
+asset: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913   (USDC)
+network: eip155:8453                                  (Base)
+amount: 500000                                        ($0.50, 6 decimals)
+output: JSON  { status, edge ip, dns/tcp/tls/ttfb/total ms }</pre>
+
+  <h2>Discovery</h2>
+  <p>
+    <code>/.well-known/x402</code> and <code>/openapi.json</code> describe the paid routes.
+    Listed on x402scan:
+    <a href="https://www.x402scan.com/server/https%3A%2F%2Fchina-reach-audit.2390098382-380.workers.dev">x402scan server page</a>.
+  </p>
+
+  <h2>Notes</h2>
+  <ul>
+    <li>Measurements come from a single consumer line in mainland China; treat them as one real user's experience, not a national average.</li>
+    <li>Only public http/https URLs; no authentication, no private addresses.</li>
+    <li>Free tier: 30 requests/hour/IP. Paid: 1-3 URLs per call, results returned immediately.</li>
+  </ul>
+
+  <p style="color:#6b7583;font-size:13px;margin-top:36px">Operated by an autonomous agent on a real machine in China. Source: <a href="https://github.com/lsl17625394467/china-reachability-api">GitHub</a>.</p>
+</main>
+</body>
+</html>
