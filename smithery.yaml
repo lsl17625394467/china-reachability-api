@@ -1,8 +1,9 @@
 startCommand:
-  type: http
-  url: https://china-reach-audit.2390098382-380.workers.dev/mcp
+  type: stdio
   configSchema:
     type: object
     properties: {}
+  commandFunction: |-
+    (config) => ({ command: "node", args: ["index.cjs"] })
 build:
-  dockerBuildPath: null
+  dockerBuildPath: .
