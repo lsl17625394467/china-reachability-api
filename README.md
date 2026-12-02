@@ -2,6 +2,8 @@
 
 Measure what your site actually does **from a real mainland-China residential IP** - HTTP status, resolved edge IP, and DNS/TCP/TLS/TTFB/total timings. Runs on a real Windows 11 workstation in China with no VPN.
 
+Landing page: <https://lsl17625394467.github.io/china-reachability-api/>
+
 ## Permanent endpoint
 
 ```
