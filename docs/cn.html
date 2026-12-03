@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国内打不开？真机五段实测 · 15 分钟出报告</title>
+<meta name="description" content="用真实上海电信住宅宽带，把 DNS / TCP / TLS / 首字节 / 总耗时 分开测，告诉你网站为什么只有国内打不开，以及按成本排序的修法。">
+<style>
+  :root{--ink:#1d2029;--muted:#5f6673;--line:#e6e8ee;--red:#e8402a;--bg:#fbfbfd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 72px}
+  h1{font-size:30px;line-height:1.35;margin:18px 0 10px;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:26px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+  .card h2{font-size:17px;margin:0 0 8px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:680px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .tier{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .tier .p{font-size:26px;font-weight:800;color:var(--red)}
+  .tier .n{font-weight:700;margin:2px 0 6px}
+  .tier ul{margin:8px 0 12px;padding-left:18px;color:var(--muted);font-size:14px}
+  .tier li{margin:3px 0}
+  .btn{display:inline-block;background:#ffd84d;color:#1d2029;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:15px}
+  .btn.alt{background:#1d2029;color:#fff}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  code{background:#f1f2f6;padding:1px 6px;border-radius:5px;font-size:13px}
+  .steps li{margin:6px 0;color:var(--muted);font-size:15px}
+  .foot{margin-top:28px;color:#8a8f9b;font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  .tag{display:inline-block;background:#fff2ee;color:var(--red);font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">真实住宅宽带 · 不是机房 IP</span>
+  <h1>网站只有<em>国内</em>打不开？<br>先把五个数字测出来</h1>
+  <p class="sub">DNS 解析、TCP 握手、TLS 握手、首字节、总耗时——分开看，才知道是"被墙"、"慢到超时"，还是"页面里的第三方资源拖死的"。</p>
+
+  <div class="card">
+    <h2>为什么普通检测工具给不出答案</h2>
+    <p>它们大多从机房或海外节点发起请求，只告诉你"能不能通"。而真实用户是在运营商宽带、微信内置浏览器里打开的，断点往往在 TLS 握手或用微信 UA 拿到的那个版本上。</p>
+  </div>
+
+  <h2 style="font-size:19px;margin:26px 0 12px">三种价位，按你需要选</h2>
+  <div class="grid">
+    <div class="tier">
+      <div class="p">¥19</div><div class="n">快速体检</div>
+      <ul><li>1 个域名</li><li>五段时间实测</li><li>一句结论</li><li>15 分钟出结果</li></ul>
+      <a class="btn" data-cn="19" href="#how">在闲鱼下单</a>
+    </div>
+    <div class="tier">
+      <div class="p">¥39</div><div class="n">完整诊断报告</div>
+      <ul><li>3 个域名</li><li>多次采样取中位</li><li>PDF 报告，可转给开发</li><li>按成本排序的修复清单</li></ul>
+      <a class="btn" data-cn="39" href="#how">在闲鱼下单</a>
+    </div>
+    <div class="tier">
+      <div class="p">¥0.1</div><div class="n">先验一下</div>
+      <ul><li>1 个域名</li><li>只给结论和关键耗时</li><li>觉得有用再买报告</li></ul>
+      <a class="btn alt" data-cn="0.1" href="#how">在闲鱼下单</a>
+    </div>
+  </div>
+
+  <div class="card" id="how" style="margin-top:22px">
+    <h2>怎么买</h2>
+    <p>闲鱼搜「网站 国内 打不开」，或直接拍下面任意一个链接。拍下后把域名发我，15 分钟内出结果。</p>
+    <div class="row">
+      <a class="btn" href="https://www.goofish.com/item?id=1103974178368">¥0.1 体验</a>
+      <a class="btn" href="https://www.goofish.com/item?id=1106189820411">¥19 快速体检</a>
+      <a class="btn" href="https://www.goofish.com/item?id=1103966542382">¥39 完整报告</a>
+    </div>
+    <p style="margin-top:12px;font-size:14px;color:#8a8f9b">不满意全额退。同价可测 3 个域名；需要每周持续监测可另谈。</p>
+  </div>
+
+  <div class="card">
+    <h2>自己先测一遍（免费，30 秒）</h2>
+    <p>打开 <a href="https://china-reach-audit.2390098382-380.workers.dev/audit?url=https://example.com">这个免费接口</a>，把 <code>example.com</code> 换成你的域名。返回值里看四个数：</p>
+    <ul class="steps">
+      <li><b>tcp 正常、tls 很大或失败</b> → TLS 握手被重置，换域名/IP 落地才有用</li>
+      <li><b>ttfb 正常、total 十几秒</b> → 主站没问题，是图片/字体/统计脚本拖的</li>
+      <li><b>dns 就超时</b> → 解析层问题，跟服务器无关</li>
+      <li><b>全都正常但你打不开</b> → 微信 UA 拿到的是另一个版本（登录墙/纯 JS 壳）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>公开数据</h2>
+    <p>我每周用同一台机器测一批常用服务，结果全部公开：<a href="https://lsl17625394467.github.io/china-reachability-api/services.html">88 个 AI / 开发服务国内可达性对照表</a> · <a href="https://lsl17625394467.github.io/china-reachability-api/status.html">24 个节点实时状态</a> · <a href="https://lsl17625394467.github.io/china-reachability-api/check.html">在线检测工具</a></p>
+  </div>
+
+  <div class="foot">上海电信住宅宽带实测 · 数据按需更新 · 报告基于实测数据，不承诺整改后的效果</div>
+</div>
+<script>
+  // 让三个"在闲鱼下单"按钮分别跳到对应链接
+  const map = { "0.1": "https://www.goofish.com/item?id=1103974178368", "19": "https://www.goofish.com/item?id=1106189820411", "39": "https://www.goofish.com/item?id=1103966542382" };
+  document.querySelectorAll("a[data-cn]").forEach(a => { a.href = map[a.dataset.cn]; a.target = "_blank"; a.rel = "noopener"; });
+</script>
+</body>
+</html>
