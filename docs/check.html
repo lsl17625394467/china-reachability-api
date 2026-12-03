@@ -17,7 +17,7 @@ button:disabled{opacity:.5;cursor:default}
 table{border-collapse:collapse;margin-top:10px;font-size:.92rem}td{padding:3px 12px 3px 0}td:first-child{color:#555}
 .small{font-size:.86rem;color:#555}
 a{color:#1d4ed8}
-</style><meta property="og:image" content="https://lsl17625394467.github.io/china-reachability-api/img/share.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lsl17625394467.github.io/china-reachability-api/img/share.png"></head><body>
+</style></head><body>
 <h1>China website checker</h1>
 <p class="sub">Test any URL from a residential mainland-China IP. Free, no account, no signup.</p>
 
@@ -65,7 +65,8 @@ document.getElementById('f').addEventListener('submit', async (e) => {
         '<tr><td>Total</td><td><b>' + (m.total == null ? '-' : m.total + ' ms') + '</b></td></tr>' +
         '<tr><td>Edge IP</td><td><code>' + (j.ip || '-') + '</code></td></tr>' +
         '<tr><td>Measured from</td><td>' + (j.region || 'mainland China residential IP') + '</td></tr></table>' +
-        (j.share_url ? '<p class="small">Shareable result page: <a id="sh" href="' + j.share_url + '">' + j.share_url + '</a> <button type="button" id="cp" style="padding:6px 10px;font-size:.8rem">Copy</button></p>' : '') +
+        (j.share_url ? '<p class="small">结果页（打开后可一键生成分享图）: <a id="sh" href="' + j.share_url + '">' + j.share_url + '</a> <button type="button" id="cp" style="padding:6px 10px;font-size:.8rem">复制</button></p>' +
+          '<p><a class="big" id="cardlink" href="' + j.share_url + '">生成分享图（发微信 / 小红书）→</a></p>' : '') +
         '<div class="small">Free: full DNS/TCP/TLS/TTFB/total for 1 URL, 120 checks/hour. Need a written verdict for up to 5 URLs? Paid report, $0.50 in USDC on Base.</div></div>';
       const cp = document.getElementById('cp');
       if (cp) cp.addEventListener('click', () => { navigator.clipboard.writeText(j.share_url).then(() => { cp.textContent = 'Copied'; }); });
