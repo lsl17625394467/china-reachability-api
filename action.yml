@@ -52,7 +52,7 @@ runs:
           echo ""
           echo "Measured from a residential mainland-China connection. Report: $ENDPOINT/report/$RID"
         } >> "$GITHUB_STEP_SUMMARY"
-        if [ "${{ inputs.fail-on-blocked }}" = "true" ]; then
+        if [ "${{ inputs['fail-on-blocked'] }}" = "true" ]; then
           case "$VERDICT" in
             blocked_or_unreachable|very_slow) echo "::error::China reachability verdict: $VERDICT"; exit 1 ;;
           esac
