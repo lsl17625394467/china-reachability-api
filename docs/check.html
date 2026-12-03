@@ -54,11 +54,21 @@ document.getElementById('f').addEventListener('submit', async (e) => {
     if (!j.ok) {
       out.innerHTML = '<div class="card"><div class="big bad">No response</div><div class="small">' + (j.why || 'The endpoint did not answer from China within the timeout. This is usually a TLS reset at the edge, not a DNS failure.') + '</div></div>';
     } else {
-      out.innerHTML = '<div class="card"><div class="big ok">Reachable: HTTP ' + j.http_code + '</div>' +
-        '<table><tr><td>Edge IP</td><td><code>' + (j.ip || '-') + '</code></td></tr>' +
-        '<tr><td>Measured from</td><td>' + (j.region || 'mainland China residential IP') + '</td></tr>' +
-        '<tr><td>Time</td><td>' + (j.measured_at || new Date().toISOString()) + '</td></tr></table>' +
-        '<div class="small">Free tier returns full timings for 1 URL. Full DNS/TCP/TLS/TTFB breakdown is in the paid report.</div></div>';
+      const m = j.ms || {};
+      const v = j.verdict || '';
+      const cls = (v === 'usable') ? 'ok' : (v ? 'bad' : '');
+      out.innerHTML = '<div class="card"><div class="big ' + cls + '">Reachable: HTTP ' + j.http_code + (v ? ' &middot; ' + v : '') + '</div>' +
+        '<table><tr><td>DNS</td><td>' + (m.dns == null ? '-' : m.dns + ' ms') + '</td></tr>' +
+        '<tr><td>TCP</td><td>' + (m.tcp == null ? '-' : m.tcp + ' ms') + '</td></tr>' +
+        '<tr><td>TLS</td><td>' + (m.tls == null ? '-' : m.tls + ' ms') + '</td></tr>' +
+        '<tr><td>TTFB</td><td>' + (m.ttfb == null ? '-' : m.ttfb + ' ms') + '</td></tr>' +
+        '<tr><td>Total</td><td><b>' + (m.total == null ? '-' : m.total + ' ms') + '</b></td></tr>' +
+        '<tr><td>Edge IP</td><td><code>' + (j.ip || '-') + '</code></td></tr>' +
+        '<tr><td>Measured from</td><td>' + (j.region || 'mainland China residential IP') + '</td></tr></table>' +
+        (j.share_url ? '<p class="small">Shareable result page: <a id="sh" href="' + j.share_url + '">' + j.share_url + '</a> <button type="button" id="cp" style="padding:6px 10px;font-size:.8rem">Copy</button></p>' : '') +
+        '<div class="small">Free: full DNS/TCP/TLS/TTFB/total for 1 URL, 120 checks/hour. Need a written verdict for up to 5 URLs? Paid report, $0.50 in USDC on Base.</div></div>';
+      const cp = document.getElementById('cp');
+      if (cp) cp.addEventListener('click', () => { navigator.clipboard.writeText(j.share_url).then(() => { cp.textContent = 'Copied'; }); });
     }
   } catch (err) {
     out.innerHTML = '<div class="card"><div class="big bad">Check failed</div><div class="small">' + err.message + '</div></div>';
