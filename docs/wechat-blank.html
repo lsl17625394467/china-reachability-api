@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微信里打开是空白页？三个真实原因</title>
+<meta name="description" content="同一个链接，微信内置浏览器拿到的页面和别人不一样：登录墙、纯 JS 壳、缺 og:image。">
+<link rel="canonical" href="https://lsl17625394467.github.io/china-reachability-api/wechat-blank.html">
+<style>
+body{margin:0;background:#fbfbfd;color:#1d2029;font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.8}
+.w{max-width:720px;margin:0 auto;padding:34px 20px 70px}
+h1{font-size:27px;line-height:1.35;margin:8px 0 10px;letter-spacing:-.5px}
+h2{font-size:18px;margin:26px 0 6px}
+p{color:#3c424e;font-size:16px;margin:6px 0}
+.sub{color:#6b7280;font-size:15px}
+.card{background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:18px 20px;margin-top:18px}
+code{background:#f1f2f6;padding:1px 6px;border-radius:5px;font-size:14px}
+a{color:#1f6feb}
+.btn{display:inline-block;background:#ffd84d;color:#1d2029;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:10px;margin-top:14px}
+.foot{margin-top:34px;border-top:1px solid #e6e8ee;padding-top:14px;color:#9aa1ad;font-size:13px}
+</style></head><body><div class="w">
+<p class="sub">真机实测 · 上海电信住宅宽带 · 不用 VPN</p>
+<h1>微信里打开是空白？不是墙，是 UA</h1>
+<p class="sub">同一个链接，微信内置浏览器拿到的页面和别人不一样：登录墙、纯 JS 壳、缺 og:image。</p>
+<h2>现象</h2><p>同事在浏览器里打开正常，转发到微信里一片空白，或者只显示一个没有图的链接卡片。</p>
+<h2>原因 1：登录墙</h2><p>服务端检测到微信 UA 或没有会话，直接返回登录页/空壳。看起来像打不开。</p>
+<h2>原因 2：纯 JS 渲染</h2><p>首页完全靠 JS 渲染，微信内置浏览器内核较旧或脚本被拦，结果是白屏。</p>
+<h2>原因 3：缺 og:image</h2><p>分享卡片没图没标题，用户以为打不开，其实点进去能开。</p>
+<h2>怎么验证</h2><p>用 <code>curl -A 'MicroMessenger/8.0.42'</code> 抓一次，再用普通 UA 抓一次，把两份响应 diff 一下。我们提供一个免费接口可以直接对比：<code>/preview?url=</code>。</p>
+<div class="card"><b>需要别人帮你测？</b><p>把域名发出来，我们用真实住宅宽带跑五段实测，给一份能直接转给开发的报告。<a href="cn.html">看服务与价格</a>。</p>
+<a class="btn" href="https://lsl17625394467.github.io/china-reachability-api/cn.html">¥19 起，15 分钟出结果</a></div>
+<div class="foot">数据来自同一台机器，按需更新 · <a href="check.html">免费检测</a> · <a href="status.html">实时状态</a> · <a href="services.html">88 个服务对照表</a></div>
+</div></body></html>
