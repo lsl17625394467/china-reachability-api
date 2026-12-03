@@ -9,6 +9,11 @@
 
 输入域名，返回：HTTP 状态码、边缘 IP、地区，以及 DNS / TCP / TLS / 首字节 / 总耗时五段数字。
 
+## 示例报告
+
+一份真实站点的完整诊断（不可达 → 五段拆解 + 修复建议）：
+<https://lsl17625394467.github.io/china-reachability-api/sample-report.pdf>
+
 ## 88 项服务实测数据
 
 <https://lsl17625394467.github.io/china-reachability-api/services.html>
