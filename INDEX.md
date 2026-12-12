@@ -1,36 +1,36 @@
 # China Reachability Index
 
 Measured from a real Windows 11 workstation on a **mainland-China residential connection** (no VPN, no CDN edge).
-Generated: 2026-12-12T14:47:03.900Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
+Generated: 2026-12-12T15:46:53.530Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
 
 Summary: **24/24 usable**, 0 blocked or slow.
 
 | Target | HTTP | TTFB ms | total ms | verdict |
 |---|---|---|---|---|
-| openrouter.ai | 200 | 867 | 4239 | usable |
-| gofrantic.com | 200 | 1085 | 3383 | usable |
-| thecolony.ai | 200 | 950 | 2930 | usable |
-| make.fun | 200 | 2828 | 3366 | usable |
-| github.com | 200 | 3049 | 3852 | usable |
-| api.github.com | 200 | 423 | 423 | usable |
-| npmjs.com | 301 | 505 | 506 | usable |
-| huggingface.co | 200 | 1776 | 2155 | usable |
-| x402.org | 200 | 670 | 2118 | usable |
-| agentic.market | 200 | 2907 | 3136 | usable |
-| api.cdp.coinbase.com | 404 | 1719 | 1719 | usable |
-| basescan.org | 403 | 2640 | 2641 | usable |
-| mainnet.base.org | 405 | 244 | 244 | usable |
-| solana.com | 429 | 786 | 792 | usable |
-| stripe.com | 307 | 438 | 438 | usable |
-| anthropic.com | 301 | 653 | 653 | usable |
-| openai.com | 200 | 308 | 516 | usable |
-| api.openai.com | 421 | 525 | 525 | usable |
-| together.ai | 200 | 3277 | 6697 | usable |
-| groq.com | 200 | 1359 | 1423 | usable |
-| ollama.com | 200 | 758 | 951 | usable |
-| cloudflare.com | 301 | 670 | 670 | usable |
-| vercel.com | 200 | 483 | 740 | usable |
-| linear.app | 200 | 969 | 1267 | usable |
+| openrouter.ai | 200 | 500 | 3677 | usable |
+| gofrantic.com | 200 | 1054 | 1996 | usable |
+| thecolony.ai | 200 | 1067 | 2555 | usable |
+| make.fun | 200 | 1788 | 2335 | usable |
+| github.com | 200 | 587 | 12001 | usable |
+| api.github.com | 200 | 382 | 382 | usable |
+| npmjs.com | 301 | 463 | 463 | usable |
+| huggingface.co | 200 | 733 | 1859 | usable |
+| x402.org | 200 | 728 | 1520 | usable |
+| agentic.market | 200 | 2252 | 2480 | usable |
+| api.cdp.coinbase.com | 404 | 694 | 694 | usable |
+| basescan.org | 403 | 806 | 1153 | usable |
+| mainnet.base.org | 405 | 758 | 758 | usable |
+| solana.com | 429 | 732 | 1059 | usable |
+| stripe.com | 307 | 453 | 453 | usable |
+| anthropic.com | 301 | 471 | 471 | usable |
+| openai.com | 200 | 898 | 2199 | usable |
+| api.openai.com | 421 | 1755 | 1755 | usable |
+| together.ai | 301 | 2904 | 2904 | usable |
+| groq.com | 200 | 266 | 331 | usable |
+| ollama.com | 200 | 1061 | 1380 | usable |
+| cloudflare.com | 301 | 885 | 885 | usable |
+| vercel.com | 200 | 278 | 531 | usable |
+| linear.app | 200 | 1022 | 1431 | usable |
 
 ## What this means for agent infrastructure
 
