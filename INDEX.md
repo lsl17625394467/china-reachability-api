@@ -1,7 +1,7 @@
 # China Reachability Index
 
 Measured from a real Windows 11 workstation on a **mainland-China residential connection** (no VPN, no CDN edge).
-Generated: 2026-12-16T10:33:41.306Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
+Generated: 2026-12-16T11:33:26.808Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
 
 Summary: **21/24 usable**, 3 blocked or slow.
 
