@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI API reachability from mainland China - live status</title>
-<meta name="description" content="Hourly measured DNS/TCP/TLS/TTFB timings for AI and agent endpoints from a residential mainland-China IP. Updated 2026-12-25T11:21:11.020Z.">
+<meta name="description" content="Hourly measured DNS/TCP/TLS/TTFB timings for AI and agent endpoints from a residential mainland-China IP. Updated 2026-12-25T12:21:17.482Z.">
 <link rel="canonical" href="https://lsl17625394467.github.io/china-reachability-api/status.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:40px auto;padding:0 16px;color:#111;line-height:1.5}
@@ -18,7 +18,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:aut
 a{color:#1d4ed8}
 </style></head><body>
 <h1>AI API reachability from mainland China</h1>
-<p class="sub">Measured <strong>18/24</strong> endpoints usable &middot; last run <time datetime="2026-12-25T11:21:11.020Z">2026-12-25 11:21 UTC</time> &middot; residential CN IP, no VPN</p>
+<p class="sub">Measured <strong>21/24</strong> endpoints usable &middot; last run <time datetime="2026-12-25T12:21:17.482Z">2026-12-25 12:21 UTC</time> &middot; residential CN IP, no VPN</p>
 
 <div class="box">
 Every row is three sequential <code>curl</code> requests (DNS &rarr; TCP &rarr; TLS &rarr; TTFB &rarr; total), median of three.
@@ -39,14 +39,14 @@ A <em>blocked</em> row means no HTTP status was returned at all - usually an SNI
 <tr><td><code>huggingface.co</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>19</td><td>0</td><td>0</td><td>12008</td><td>12008</td></tr>
 <tr><td><code>x402.org</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>472</td><td>613</td><td>770</td><td>934</td><td>1272</td></tr>
 <tr><td><code>agentic.market</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>0</td><td>110</td><td>193</td><td>1527</td><td>1626</td></tr>
-<tr><td><code>api.cdp.coinbase.com</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>29</td><td>0</td><td>0</td><td>12003</td><td>12003</td></tr>
+<tr><td><code>api.cdp.coinbase.com</code></td><td><span class="b b-red">very slow</span></td><td>404</td><td>0</td><td>0</td><td>2255</td><td>2836</td><td>2837</td></tr>
 <tr><td><code>basescan.org</code></td><td><span class="b b-amber">slow</span></td><td>403</td><td>26</td><td>220</td><td>1240</td><td>1438</td><td>1685</td></tr>
 <tr><td><code>mainnet.base.org</code></td><td><span class="b b-green">fast</span></td><td>405</td><td>23</td><td>88</td><td>163</td><td>239</td><td>239</td></tr>
-<tr><td><code>solana.com</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>22</td><td>0</td><td>0</td><td>12014</td><td>12014</td></tr>
+<tr><td><code>solana.com</code></td><td><span class="b b-red">very slow</span></td><td>429</td><td>0</td><td>0</td><td>1466</td><td>2064</td><td>2238</td></tr>
 <tr><td><code>stripe.com</code></td><td><span class="b b-green">fast</span></td><td>307</td><td>20</td><td>87</td><td>157</td><td>442</td><td>442</td></tr>
 <tr><td><code>anthropic.com</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>33</td><td>176</td><td>330</td><td>476</td><td>476</td></tr>
 <tr><td><code>openai.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>30</td><td>95</td><td>168</td><td>304</td><td>517</td></tr>
-<tr><td><code>api.openai.com</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>28</td><td>0</td><td>0</td><td>12005</td><td>12005</td></tr>
+<tr><td><code>api.openai.com</code></td><td><span class="b b-amber">slow</span></td><td>421</td><td>0</td><td>0</td><td>1558</td><td>1938</td><td>1938</td></tr>
 <tr><td><code>together.ai</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>17</td><td>151</td><td>299</td><td>727</td><td>727</td></tr>
 <tr><td><code>groq.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>31</td><td>96</td><td>170</td><td>304</td><td>368</td></tr>
 <tr><td><code>ollama.com</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>26</td><td>186</td><td>376</td><td>609</td><td>1011</td></tr>
