@@ -1,9 +1,9 @@
 # China Reachability Index
 
 Measured from a real Windows 11 workstation on a **mainland-China residential connection** (no VPN, no CDN edge).
-Generated: 2026-12-25T14:20:59.946Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
+Generated: 2026-12-25T15:20:46.180Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
 
-Summary: **22/24 usable**, 2 blocked or slow.
+Summary: **23/24 usable**, 1 blocked or slow.
 
 | Target | HTTP | TTFB ms | total ms | verdict |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Summary: **22/24 usable**, 2 blocked or slow.
 | github.com | fail | 0 | 12014 | connection failed before HTTP |
 | api.github.com | 200 | 4607 | 4744 | usable |
 | npmjs.com | 301 | 889 | 889 | usable |
-| huggingface.co | fail | 12004 | 12004 | connection failed before HTTP |
+| huggingface.co | 200 | 3443 | 12342 | usable |
 | x402.org | 200 | 1730 | 2558 | usable |
 | agentic.market | 200 | 2547 | 2865 | usable |
 | api.cdp.coinbase.com | 404 | 2804 | 2804 | usable |
