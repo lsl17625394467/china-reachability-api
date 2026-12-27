@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI API reachability from mainland China - live status</title>
-<meta name="description" content="Hourly measured DNS/TCP/TLS/TTFB timings for AI and agent endpoints from a residential mainland-China IP. Updated 2026-12-26T08:20:47.030Z.">
+<meta name="description" content="Hourly measured DNS/TCP/TLS/TTFB timings for AI and agent endpoints from a residential mainland-China IP. Updated 2026-12-27T09:20:43.592Z.">
 <link rel="canonical" href="https://lsl17625394467.github.io/china-reachability-api/status.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:40px auto;padding:0 16px;color:#111;line-height:1.5}
@@ -18,7 +18,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:aut
 a{color:#1d4ed8}
 </style></head><body>
 <h1>AI API reachability from mainland China</h1>
-<p class="sub">Measured <strong>24/24</strong> endpoints usable &middot; last run <time datetime="2026-12-26T08:20:47.030Z">2026-12-26 08:20 UTC</time> &middot; residential CN IP, no VPN</p>
+<p class="sub">Measured <strong>22/24</strong> endpoints usable &middot; last run <time datetime="2026-12-27T09:20:43.592Z">2026-12-27 09:20 UTC</time> &middot; residential CN IP, no VPN</p>
 
 <div class="box">
 Every row is three sequential <code>curl</code> requests (DNS &rarr; TCP &rarr; TLS &rarr; TTFB &rarr; total), median of three.
@@ -29,30 +29,30 @@ A <em>blocked</em> row means no HTTP status was returned at all - usually an SNI
 <table>
 <thead><tr><th>Endpoint</th><th>Verdict</th><th>HTTP</th><th>DNS ms</th><th>TCP ms</th><th>TLS ms</th><th>TTFB ms</th><th>Total ms</th></tr></thead>
 <tbody>
-<tr><td><code>openrouter.ai</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>26</td><td>175</td><td>334</td><td>533</td><td>3549</td></tr>
-<tr><td><code>gofrantic.com</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>247</td><td>281</td><td>1588</td><td>1913</td><td>2998</td></tr>
-<tr><td><code>thecolony.ai</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>290</td><td>226</td><td>432</td><td>871</td><td>2284</td></tr>
-<tr><td><code>make.fun</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>286</td><td>227</td><td>425</td><td>792</td><td>1236</td></tr>
-<tr><td><code>github.com</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>20</td><td>105</td><td>202</td><td>455</td><td>11599</td></tr>
-<tr><td><code>api.github.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>18</td><td>105</td><td>317</td><td>406</td><td>406</td></tr>
-<tr><td><code>npmjs.com</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>26</td><td>183</td><td>333</td><td>482</td><td>482</td></tr>
-<tr><td><code>huggingface.co</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>0</td><td>0</td><td>1474</td><td>2088</td><td>8847</td></tr>
-<tr><td><code>x402.org</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>596</td><td>444</td><td>783</td><td>967</td><td>1544</td></tr>
-<tr><td><code>agentic.market</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>0</td><td>86</td><td>162</td><td>1264</td><td>1585</td></tr>
-<tr><td><code>api.cdp.coinbase.com</code></td><td><span class="b b-red">very slow</span></td><td>404</td><td>0</td><td>0</td><td>2516</td><td>3532</td><td>3532</td></tr>
-<tr><td><code>basescan.org</code></td><td><span class="b b-amber">slow</span></td><td>403</td><td>30</td><td>213</td><td>420</td><td>875</td><td>876</td></tr>
-<tr><td><code>mainnet.base.org</code></td><td><span class="b b-green">fast</span></td><td>405</td><td>14</td><td>78</td><td>172</td><td>248</td><td>248</td></tr>
-<tr><td><code>solana.com</code></td><td><span class="b b-red">very slow</span></td><td>429</td><td>0</td><td>0</td><td>1508</td><td>1894</td><td>2346</td></tr>
-<tr><td><code>stripe.com</code></td><td><span class="b b-amber">slow</span></td><td>307</td><td>26</td><td>260</td><td>757</td><td>1182</td><td>1182</td></tr>
-<tr><td><code>anthropic.com</code></td><td><span class="b b-amber">slow</span></td><td>301</td><td>25</td><td>173</td><td>345</td><td>499</td><td>1122</td></tr>
-<tr><td><code>openai.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>23</td><td>100</td><td>176</td><td>288</td><td>503</td></tr>
-<tr><td><code>api.openai.com</code></td><td><span class="b b-red">very slow</span></td><td>421</td><td>0</td><td>21</td><td>2603</td><td>2952</td><td>2952</td></tr>
-<tr><td><code>together.ai</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>16</td><td>163</td><td>325</td><td>795</td><td>795</td></tr>
-<tr><td><code>groq.com</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>123</td><td>247</td><td>1499</td><td>1720</td><td>6165</td></tr>
-<tr><td><code>ollama.com</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>28</td><td>198</td><td>376</td><td>599</td><td>1435</td></tr>
-<tr><td><code>cloudflare.com</code></td><td><span class="b b-red">very slow</span></td><td>301</td><td>25</td><td>203</td><td>2395</td><td>2544</td><td>2544</td></tr>
-<tr><td><code>vercel.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>38</td><td>73</td><td>124</td><td>233</td><td>425</td></tr>
-<tr><td><code>linear.app</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>36</td><td>87</td><td>166</td><td>948</td><td>1208</td></tr>
+<tr><td><code>openrouter.ai</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>32</td><td>180</td><td>345</td><td>548</td><td>2844</td></tr>
+<tr><td><code>gofrantic.com</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>251</td><td>329</td><td>541</td><td>917</td><td>1733</td></tr>
+<tr><td><code>thecolony.ai</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>0</td><td>467</td><td>641</td><td>839</td><td>1710</td></tr>
+<tr><td><code>make.fun</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>25</td><td>219</td><td>1298</td><td>1649</td><td>2436</td></tr>
+<tr><td><code>github.com</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>19</td><td>98</td><td>177</td><td>341</td><td>9553</td></tr>
+<tr><td><code>api.github.com</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>33</td><td>1140</td><td>1252</td><td>1350</td><td>1350</td></tr>
+<tr><td><code>npmjs.com</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>14</td><td>157</td><td>314</td><td>463</td><td>463</td></tr>
+<tr><td><code>huggingface.co</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>27</td><td>0</td><td>0</td><td>12006</td><td>12006</td></tr>
+<tr><td><code>x402.org</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>307</td><td>456</td><td>618</td><td>792</td><td>1460</td></tr>
+<tr><td><code>agentic.market</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>375</td><td>305</td><td>383</td><td>1695</td><td>1833</td></tr>
+<tr><td><code>api.cdp.coinbase.com</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>21</td><td>0</td><td>0</td><td>12014</td><td>12014</td></tr>
+<tr><td><code>basescan.org</code></td><td><span class="b b-green">fast</span></td><td>403</td><td>17</td><td>210</td><td>418</td><td>615</td><td>615</td></tr>
+<tr><td><code>mainnet.base.org</code></td><td><span class="b b-green">fast</span></td><td>405</td><td>24</td><td>88</td><td>158</td><td>226</td><td>226</td></tr>
+<tr><td><code>solana.com</code></td><td><span class="b b-red">very slow</span></td><td>429</td><td>0</td><td>0</td><td>4589</td><td>4839</td><td>4960</td></tr>
+<tr><td><code>stripe.com</code></td><td><span class="b b-green">fast</span></td><td>307</td><td>18</td><td>83</td><td>152</td><td>426</td><td>426</td></tr>
+<tr><td><code>anthropic.com</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>32</td><td>189</td><td>340</td><td>682</td><td>682</td></tr>
+<tr><td><code>openai.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>30</td><td>96</td><td>170</td><td>286</td><td>502</td></tr>
+<tr><td><code>api.openai.com</code></td><td><span class="b b-red">very slow</span></td><td>421</td><td>0</td><td>0</td><td>2096</td><td>2860</td><td>2860</td></tr>
+<tr><td><code>together.ai</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>116</td><td>198</td><td>370</td><td>676</td><td>676</td></tr>
+<tr><td><code>groq.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>21</td><td>85</td><td>164</td><td>259</td><td>324</td></tr>
+<tr><td><code>ollama.com</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>17</td><td>169</td><td>346</td><td>572</td><td>967</td></tr>
+<tr><td><code>cloudflare.com</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>15</td><td>173</td><td>334</td><td>504</td><td>504</td></tr>
+<tr><td><code>vercel.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>28</td><td>74</td><td>122</td><td>186</td><td>363</td></tr>
+<tr><td><code>linear.app</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>24</td><td>88</td><td>168</td><td>775</td><td>1071</td></tr>
 </tbody></table>
 
 <h2>Query it from your own agent</h2>
