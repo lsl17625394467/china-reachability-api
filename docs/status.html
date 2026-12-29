@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI API reachability from mainland China - live status</title>
-<meta name="description" content="Hourly measured DNS/TCP/TLS/TTFB timings for AI and agent endpoints from a residential mainland-China IP. Updated 2026-12-29T09:41:38.860Z.">
+<meta name="description" content="Hourly measured DNS/TCP/TLS/TTFB timings for AI and agent endpoints from a residential mainland-China IP. Updated 2026-12-29T10:41:38.740Z.">
 <link rel="canonical" href="https://lsl17625394467.github.io/china-reachability-api/status.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:40px auto;padding:0 16px;color:#111;line-height:1.5}
@@ -18,7 +18,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:aut
 a{color:#1d4ed8}
 </style></head><body>
 <h1>AI API reachability from mainland China</h1>
-<p class="sub">Measured <strong>21/24</strong> endpoints usable &middot; last run <time datetime="2026-12-29T09:41:38.860Z">2026-12-29 09:41 UTC</time> &middot; residential CN IP, no VPN</p>
+<p class="sub">Measured <strong>22/24</strong> endpoints usable &middot; last run <time datetime="2026-12-29T10:41:38.740Z">2026-12-29 10:41 UTC</time> &middot; residential CN IP, no VPN</p>
 
 <div class="box">
 Every row is three sequential <code>curl</code> requests (DNS &rarr; TCP &rarr; TLS &rarr; TTFB &rarr; total), median of three.
@@ -36,7 +36,7 @@ A <em>blocked</em> row means no HTTP status was returned at all - usually an SNI
 <tr><td><code>github.com</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>32</td><td>1167</td><td>1293</td><td>0</td><td>12005</td></tr>
 <tr><td><code>api.github.com</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>0</td><td>0</td><td>1877</td><td>2302</td><td>2302</td></tr>
 <tr><td><code>npmjs.com</code></td><td><span class="b b-green">fast</span></td><td>301</td><td>23</td><td>172</td><td>334</td><td>493</td><td>493</td></tr>
-<tr><td><code>huggingface.co</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>21</td><td>0</td><td>0</td><td>12009</td><td>12009</td></tr>
+<tr><td><code>huggingface.co</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>0</td><td>24</td><td>2338</td><td>3138</td><td>7486</td></tr>
 <tr><td><code>x402.org</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>365</td><td>379</td><td>536</td><td>707</td><td>1244</td></tr>
 <tr><td><code>agentic.market</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>0</td><td>392</td><td>502</td><td>1863</td><td>1951</td></tr>
 <tr><td><code>api.cdp.coinbase.com</code></td><td><span class="b b-red">very slow</span></td><td>404</td><td>0</td><td>0</td><td>3360</td><td>3845</td><td>3845</td></tr>
