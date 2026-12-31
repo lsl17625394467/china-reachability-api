@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI API reachability from mainland China - live status</title>
-<meta name="description" content="Hourly measured DNS/TCP/TLS/TTFB timings for AI and agent endpoints from a residential mainland-China IP. Updated 2026-12-31T15:41:44.177Z.">
+<meta name="description" content="Hourly measured DNS/TCP/TLS/TTFB timings for AI and agent endpoints from a residential mainland-China IP. Updated 2026-12-31T16:41:05.889Z.">
 <link rel="canonical" href="https://lsl17625394467.github.io/china-reachability-api/status.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:40px auto;padding:0 16px;color:#111;line-height:1.5}
@@ -18,7 +18,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:aut
 a{color:#1d4ed8}
 </style></head><body>
 <h1>AI API reachability from mainland China</h1>
-<p class="sub">Measured <strong>22/24</strong> endpoints usable &middot; last run <time datetime="2026-12-31T15:41:44.177Z">2026-12-31 15:41 UTC</time> &middot; residential CN IP, no VPN</p>
+<p class="sub">Measured <strong>23/24</strong> endpoints usable &middot; last run <time datetime="2026-12-31T16:41:05.889Z">2026-12-31 16:41 UTC</time> &middot; residential CN IP, no VPN</p>
 
 <div class="box">
 Every row is three sequential <code>curl</code> requests (DNS &rarr; TCP &rarr; TLS &rarr; TTFB &rarr; total), median of three.
@@ -47,7 +47,7 @@ A <em>blocked</em> row means no HTTP status was returned at all - usually an SNI
 <tr><td><code>anthropic.com</code></td><td><span class="b b-amber">slow</span></td><td>301</td><td>25</td><td>174</td><td>336</td><td>488</td><td>1116</td></tr>
 <tr><td><code>openai.com</code></td><td><span class="b b-green">fast</span></td><td>200</td><td>23</td><td>89</td><td>166</td><td>279</td><td>526</td></tr>
 <tr><td><code>api.openai.com</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>38</td><td>0</td><td>0</td><td>12015</td><td>12015</td></tr>
-<tr><td><code>together.ai</code></td><td><span class="b b-red">blocked</span></td><td>-</td><td>0</td><td>0</td><td>0</td><td>130</td><td>130</td></tr>
+<tr><td><code>together.ai</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>0</td><td>22</td><td>1036</td><td>1669</td><td>3608</td></tr>
 <tr><td><code>groq.com</code></td><td><span class="b b-red">very slow</span></td><td>200</td><td>129</td><td>255</td><td>774</td><td>1566</td><td>2069</td></tr>
 <tr><td><code>ollama.com</code></td><td><span class="b b-amber">slow</span></td><td>200</td><td>30</td><td>507</td><td>872</td><td>1114</td><td>1614</td></tr>
 <tr><td><code>cloudflare.com</code></td><td><span class="b b-amber">slow</span></td><td>301</td><td>28</td><td>177</td><td>337</td><td>489</td><td>1486</td></tr>
