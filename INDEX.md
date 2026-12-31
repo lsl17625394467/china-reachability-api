@@ -1,9 +1,9 @@
 # China Reachability Index
 
 Measured from a real Windows 11 workstation on a **mainland-China residential connection** (no VPN, no CDN edge).
-Generated: 2026-12-31T15:41:32.032Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
+Generated: 2026-12-31T16:41:01.837Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
 
-Summary: **22/24 usable**, 2 blocked or slow.
+Summary: **23/24 usable**, 1 blocked or slow.
 
 | Target | HTTP | TTFB ms | total ms | verdict |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ Summary: **22/24 usable**, 2 blocked or slow.
 | anthropic.com | 301 | 488 | 1116 | usable |
 | openai.com | 200 | 279 | 526 | usable |
 | api.openai.com | fail | 12015 | 12015 | connection failed before HTTP |
-| together.ai | fail | 130 | 130 | connection failed before HTTP |
+| together.ai | 200 | 1669 | 3608 | usable |
 | groq.com | 200 | 1566 | 2069 | usable |
 | ollama.com | 200 | 1114 | 1614 | usable |
 | cloudflare.com | 301 | 489 | 1486 | usable |
