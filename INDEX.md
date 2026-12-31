@@ -1,9 +1,9 @@
 # China Reachability Index
 
 Measured from a real Windows 11 workstation on a **mainland-China residential connection** (no VPN, no CDN edge).
-Generated: 2026-12-31T11:41:28.250Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
+Generated: 2026-12-31T12:41:10.727Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
 
-Summary: **22/24 usable**, 2 blocked or slow.
+Summary: **23/24 usable**, 1 blocked or slow.
 
 | Target | HTTP | TTFB ms | total ms | verdict |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ Summary: **22/24 usable**, 2 blocked or slow.
 | gofrantic.com | 200 | 720 | 1379 | usable |
 | thecolony.ai | 521 | 633 | 635 | usable |
 | make.fun | 200 | 778 | 1235 | usable |
-| github.com | fail | 22 | 22 | connection failed before HTTP |
+| github.com | 200 | 4320 | 11799 | usable |
 | api.github.com | 200 | 374 | 374 | usable |
 | npmjs.com | 301 | 469 | 469 | usable |
 | huggingface.co | 200 | 5146 | 10502 | usable |
