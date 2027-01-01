@@ -1,9 +1,9 @@
 # China Reachability Index
 
 Measured from a real Windows 11 workstation on a **mainland-China residential connection** (no VPN, no CDN edge).
-Generated: 2027-01-01T06:41:43.517Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
+Generated: 2027-01-01T07:41:19.835Z · method: `curl -w` per target, single run, DNS/TCP/TLS/TTFB/total in ms.
 
-Summary: **19/24 usable**, 5 blocked or slow.
+Summary: **23/24 usable**, 1 blocked or slow.
 
 | Target | HTTP | TTFB ms | total ms | verdict |
 |---|---|---|---|---|
@@ -11,16 +11,16 @@ Summary: **19/24 usable**, 5 blocked or slow.
 | gofrantic.com | 200 | 875 | 1838 | usable |
 | thecolony.ai | 200 | 536 | 2296 | usable |
 | make.fun | 200 | 941 | 1494 | usable |
-| github.com | fail | 0 | 12005 | connection failed before HTTP |
+| github.com | 200 | 1184 | 14479 | usable |
 | api.github.com | 200 | 458 | 552 | usable |
 | npmjs.com | 301 | 504 | 504 | usable |
-| huggingface.co | fail | 12015 | 12015 | connection failed before HTTP |
+| huggingface.co | 200 | 2081 | 3856 | usable |
 | x402.org | 200 | 998 | 1635 | usable |
 | agentic.market | 200 | 1985 | 2077 | usable |
-| api.cdp.coinbase.com | fail | 336 | 336 | connection failed before HTTP |
+| api.cdp.coinbase.com | 404 | 872 | 872 | usable |
 | basescan.org | 403 | 754 | 928 | usable |
 | mainnet.base.org | 405 | 228 | 229 | usable |
-| solana.com | fail | 12016 | 12016 | connection failed before HTTP |
+| solana.com | 429 | 1488 | 1584 | usable |
 | stripe.com | 307 | 454 | 454 | usable |
 | anthropic.com | 301 | 474 | 474 | usable |
 | openai.com | 200 | 291 | 530 | usable |
